@@ -3,6 +3,10 @@
 !/.gitignore
 !/README.md
 !/requirements.txt
+!/Dockerfile
+!/compose.yaml
+!/DOCKER.md
+!/local.html
 !/*.py
 !/results/
 !/results/summary.csv
@@ -66,6 +70,7 @@
 *.bib
 *.pdf
 *.doc*
+!/.dockerignore
 *.zip
 *[cC][oO][dD][eE][xX]*
 private/

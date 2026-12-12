@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fffdf7">
+<title>Sela lokal — Sentimen ulasan teh susu</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#123e30;background:#fffdf7;font:16px/1.5 system-ui,sans-serif;--line:#d6ded5;--jade:#136d55}
+body{margin:auto;width:min(1120px,92%);padding-bottom:3rem}
+header,.line{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+header{padding:1.2rem 0;border-bottom:1px solid var(--line)}
+strong,h1,h2{font-family:Georgia,serif;letter-spacing:-.04em;line-height:1.08}
+strong{font-size:2rem;display:flex;align-items:center;gap:.5rem}
+strong small{font:600 .73rem system-ui;letter-spacing:.08em;border:1px solid #aeccac;border-radius:2rem;padding:.26rem .55rem}
+h1{font-size:clamp(2rem,5vw,3.5rem);margin:2rem 0 .5rem}
+h2{font-size:1.65rem;margin:1.5rem 0 .75rem}
+p{margin:.5rem 0 1.4rem;color:#486357}
+a,.link{font:600 .88rem system-ui;color:var(--jade);background:none;text-decoration:underline;text-underline-offset:.2em;padding:.3rem 0}
+form,aside{padding:clamp(1rem,3vw,2rem);border-radius:1.35rem}
+form{display:grid;grid-template-columns:1.6fr 1fr;gap:1.5rem;background:#e1efc3}
+form>div{min-width:0}
+label{font-weight:700}
+textarea,select{width:100%;background:#fffefa;color:inherit;border:1px solid #95b49b;border-radius:.75rem;font:inherit;padding:.8rem;margin:.5rem 0}
+textarea{display:block;min-height:9rem;resize:vertical}
+button,select{cursor:pointer}
+button{font:600 1rem system-ui;border:0;border-radius:2rem;padding:.85rem 1.3rem;background:#123e30;color:white}
+button:disabled,select:disabled{opacity:.58;cursor:default}
+button:hover:enabled:not(.link){background:var(--jade)}
+:focus-visible{outline:3px solid #965329;outline-offset:3px}
+small{color:#405e51;font-size:.83rem}
+#run,#stop{width:100%;margin-top:1rem}
+#stop{background:#8b3b28}
+#status{margin:.8rem 0}
+aside{background:#f6eedc;margin-top:1rem}
+aside h2{margin-top:0}
+aside p{margin:.6rem 0}
+code{font-size:.92em;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;background:#fffdf7;padding:.75rem;border-radius:.5rem}
+blockquote{margin:0 0 1rem;border-left:3px solid #b2ca8c;padding-left:.8rem;overflow-wrap:anywhere;max-height:6rem;overflow:auto}
+.scroll{overflow:auto;border:1px solid var(--line);border-radius:1rem}
+table{border-spacing:0;width:100%;text-align:center;font-size:.9rem}
+th,td{padding:.85rem .55rem}
+thead th{background:#eff3e7}
+tbody>* >*{border-top:1px solid var(--line)}
+tr>*:first-child{position:sticky;left:0;text-align:left;min-width:8rem;max-width:12rem;padding-left:1rem}
+tbody th{background:#fffdf7}
+th small{display:block;font-weight:400}
+td span{font-size:.82rem;font-weight:600;border-radius:1rem;padding:.25rem .55rem;white-space:nowrap}
+.POSITIF{background:#d4efdc;color:#145437}
+.NEGATIF{background:#ffe1d8;color:#8b3423}
+.NETRAL{background:#e2ebf7;color:#314c6b}
+.CAMPURAN{background:#fce7b5;color:#754500}
+.TIDAK_DISEBUT{font-weight:400;color:#58665e}
+.error{text-align:left;color:#8b3423}
+@media(max-width:760px){form{grid-template-columns:1fr;gap:.9rem}textarea{min-height:7rem}tr>*:first-child{max-width:8rem}}
+</style>
+</head>
+<body>
+<header>
+  <strong><svg width="30" height="30" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M19 38C20 25 17 18 6 12c4 9 8 11 11 13C4 26 0 18 1 6c13 0 21 6 20 18C23 12 25 4 39 1c1 15-4 23-15 24l10-17c-9 10-13 18-12 30z"/></svg>Sela <small>LOKAL</small></strong>
+  <a href="https://github.com/SeedFlora/sela-milktea/blob/main/DOCKER.md" target="_blank" rel="noopener noreferrer">Panduan Docker ↗</a>
+</header>
+<main>
+  <h1>Bagaimana kesan pembeli?</h1>
+  <p>Bandingkan prediksi sentimen untuk enam aspek teh susu. Teks ulasan diproses di komputer ini.</p>
+  <form id="form" autocomplete="off">
+    <div>
+      <div class="line"><label for="review">Ulasan</label><button type="button" class="link" id="sample">Isi contoh</button></div>
+      <textarea id="review" maxlength="3000" required spellcheck="false" placeholder="Tulis satu ulasan teh susu…" aria-describedby="count"></textarea>
+      <small id="count">0 / 3.000 karakter</small>
+    </div>
+    <div>
+      <div class="line"><label for="choice">Model</label><button type="button" class="link" id="reload">Muat ulang</button></div>
+      <select id="choice" disabled aria-describedby="hint"><option>Memuat model…</option></select>
+      <small id="hint">Model dijalankan bergiliran. Model Transformer bisa memerlukan waktu lebih lama.</small>
+      <button id="run" disabled>Analisis ulasan</button>
+      <button type="button" id="stop" hidden>Hentikan</button>
+    </div>
+  </form>
+  <p id="status" role="status"></p>
+  <aside id="setup" hidden>
+    <h2>Latih model pertama</h2>
+    <p>Simpan data anotasi tim di <code>data/anotasi.csv</code>. Buka terminal kedua di folder proyek, lalu jalankan perintah berikut.</p>
+    <pre><code>docker compose run --rm sela train M02 --csv /data/anotasi.csv</code></pre>
+    <p>Setelah selesai, pilih <b>Muat ulang</b>. Untuk M06–M11, gunakan layanan <code>full</code>.</p>
+    <p>Tanpa CSV, jalankan <code>docker compose run --rm sela demo</code> untuk uji sintetis di terminal. Demo ini tidak menyimpan model.</p>
+  </aside>
+  <section id="results" hidden>
+    <h2>Sentimen per aspek</h2>
+    <blockquote id="quote"></blockquote>
+    <div class="scroll" tabindex="0" role="region" aria-label="Perbandingan model, geser mendatar untuk melihat semua aspek">
+      <table aria-label="Prediksi sentimen tiap model">
+        <thead><tr id="head"><th scope="col">Model</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p><small>“Tidak disebut” berarti model tidak menemukan aspek tersebut. “Netral” berarti aspek terdeteksi tanpa sentimen positif atau negatif.</small></p>
+  </section>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const aspects = {rasa_produk:'Rasa produk',harga_nilai:'Harga & nilai',pelayanan:'Pelayanan',
+  tempat_suasana:'Tempat & suasana',akses_fasilitas:'Akses & fasilitas',kemasan_pengiriman:'Kemasan & pengiriman'};
+const labels = {POSITIF:'Positif',NEGATIF:'Negatif',NETRAL:'Netral',CAMPURAN:'Campuran',TIDAK_DISEBUT:'Tidak disebut'};
+const choice = $('choice'), review = $('review'), statusLine = $('status');
+let ready = [], busy = false, controller;
+function element(tag, text, cls='') {
+  const node = document.createElement(tag);
+  node.textContent = text; node.className = cls;
+  return node;
+}
+for (const name of Object.values(aspects)) {
+  const th = element('th', name); th.scope = 'col'; $('head').append(th);
+}
+function controls() {
+  $('count').textContent = review.value.length.toLocaleString('id-ID') + ' / 3.000 karakter';
+  $('reload').disabled = busy;
+  $('sample').disabled = review.readOnly = busy && !!controller;
+  choice.disabled = busy || !ready.length;
+  $('run').disabled = choice.disabled || !review.value.trim() || review.value.length > 3000;
+  $('run').textContent = choice.value === 'all' ? 'Bandingkan model' : 'Analisis ulasan';
+  $('run').hidden = !!controller; $('stop').hidden = !controller;
+}
+async function request(path, init) {
+  const response = await fetch(path, init);
+  const data = await response.json();
+  if (!response.ok || data.error) throw new Error(data.error || 'Permintaan gagal.');
+  return data;
+}
+async function load() {
+  if (busy) return;
+  busy = true; controls(); $('setup').hidden = true;
+  statusLine.textContent = 'Memeriksa model lokal…';
+  try {
+    const {models} = await request('/models');
+    ready = models.filter(m => m.trained && m.supported);
+    const old = choice.value;
+    choice.replaceChildren();
+    if (!ready.length) choice.add(new Option('Belum ada model siap', ''));
+    if (ready.length > 1) choice.add(new Option('Semua model siap (' + ready.length + ')', 'all'));
+    for (const m of models) {
+      const suffix = !m.supported ? ' · perlu layanan full' : !m.trained ? ' · belum dilatih' : '';
+      const option = new Option(m.model + suffix, m.id);
+      option.disabled = !!suffix; choice.add(option);
+    }
+    if (ready.length) choice.value = (old === 'all' && ready.length > 1) ? old :
+      (ready.find(m => m.id === old) || ready.find(m => m.id === 'M02') || ready[0]).id;
+    $('setup').hidden = !!ready.length;
+    statusLine.textContent = ready.length + ' dari ' + models.length + ' model siap digunakan.';
+  } catch {
+    ready = []; choice.replaceChildren(new Option('Tidak terhubung', ''));
+    statusLine.textContent = 'Daftar model belum tersedia. Periksa server lokal lalu pilih Muat ulang.';
+  } finally { busy = false; controls(); }
+}
+function addRow(m, predictions, error) {
+  const row = element('tr', ''), title = element('th', m.id);
+  title.scope = 'row'; title.append(element('small', m.model.slice(m.id.length).trim())); row.append(title);
+  if (error) {
+    const td = element('td', error, 'error'); td.colSpan = Object.keys(aspects).length; row.append(td);
+  } else for (const key of Object.keys(aspects)) {
+    const label = predictions?.[key];
+    if (!Object.hasOwn(labels, label)) throw new Error('Hasil model tidak lengkap.');
+    const td = element('td', ''); td.append(element('span', labels[label], label)); row.append(td);
+  }
+  $('rows').append(row); $('results').hidden = false;
+}
+async function run(event) {
+  event.preventDefault();
+  if (busy || $('run').disabled) return;
+  const batch = ready.filter(m => choice.value === 'all' || choice.value === m.id);
+  const text = review.value.trim();
+  busy = true; controller = new AbortController(); controls();
+  $('quote').textContent = text; $('results').hidden = true; $('rows').replaceChildren();
+  let done = 0, failed = 0;
+  try {
+    for (const m of batch) {
+      statusLine.textContent = 'Memproses ' + m.id + ' · ' + (done + failed + 1) + ' dari ' + batch.length;
+      try {
+        const data = await request('/predict', {method:'POST', headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({model:m.id, text}), signal:controller.signal});
+        if (controller.signal.aborted) break;
+        addRow(m, data.predictions); done++;
+      } catch (err) {
+        if (controller.signal.aborted) break;
+        addRow(m, null, err instanceof TypeError ? 'Periksa koneksi ke server lokal.' : err.message || 'Prediksi gagal.'); failed++;
+      }
+    }
+    statusLine.textContent = (controller.signal.aborted ? 'Dihentikan. Server mungkin masih menyelesaikan model terakhir. ' : '') +
+      done + ' dari ' + batch.length + ' model menghasilkan prediksi.' + (failed ? ' Gagal pada ' + failed + ' model.' : '');
+  } finally { busy = false; controller = null; controls(); }
+}
+$('sample').onclick = () => {
+  review.value = 'Tehnya harum dan manisnya pas. Harganya lumayan mahal, tapi pelayannya ramah.';
+  controls(); review.focus();
+};
+$('stop').onclick = () => controller?.abort();
+$('reload').onclick = load; $('form').onsubmit = run;
+review.oninput = choice.onchange = controls;
+load();
+</script>
+</body>
+</html>

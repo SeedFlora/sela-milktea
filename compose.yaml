@@ -1,0 +1,31 @@
+x-runtime: &runtime
+  user: "${SELA_UID:-1000}:${SELA_GID:-1000}"
+  command: ["serve", "--host", "0.0.0.0", "--port", "8893"]
+  init: true
+  read_only: true
+  tmpfs:
+    - /tmp
+  cap_drop: [ALL]
+  security_opt:
+    - no-new-privileges:true
+  ports:
+    - "127.0.0.1:8893:8893"
+  environment:
+    SELA_MODELS: /app/private/models
+    HF_HOME: /app/private/hf
+  volumes:
+    - ./data:/data:ro
+    - ./private:/app/private
+
+services:
+  sela:
+    <<: *runtime
+    build:
+      context: .
+      target: light
+  full:
+    <<: *runtime
+    profiles: [full]
+    build:
+      context: .
+      target: full

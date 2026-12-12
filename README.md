@@ -4,6 +4,30 @@ Repositori ini menyediakan eksperimen validasi silang, ringkasan agregat, penguj
 
 [Buka dasbor Sela](https://sela-aspectgate.vercel.app/) · [Hasil 11 model](results/summary.csv) · [Eksperimen lanjutan](results/extensions.csv) · [Hasil menurut frekuensi label](results/support_groups.csv)
 
+## Mencoba model
+
+| Tujuan | Cara |
+| --- | --- |
+| Mencoba satu ulasan tanpa instalasi | Buka [Sela](https://sela-aspectgate.vercel.app/) dan pilih M02, TF-IDF + SVM. Tabel kinerja mencakup 11 model. |
+| Memeriksa instalasi tanpa data | Ikuti [panduan Docker](DOCKER.md) dan jalankan `docker compose run --rm --build sela demo`. Contohnya sintetis. |
+| Membandingkan jawaban 11 model untuk ulasan yang sama | Gunakan [layanan Docker full](DOCKER.md#4-jalankan-seluruh-11-model-di-cpu) atau Python di bawah. Siapkan CSV berizin untuk pelatihan pertama atau gunakan hasil pelatihan lokal yang tepercaya. |
+
+GitHub hanya memuat kode dan hasil agregat. Docker menyiapkan pustaka untuk menjalankan model. Hasil pelatihan disimpan di `private/models/M01` sampai `M11` dan bisa dipakai kembali tanpa CSV. Pengode dasar M06–M09 tetap dibutuhkan di cache atau diunduh dari Hugging Face. Jangan membagikan folder privat melalui Git.
+
+**Sudah punya hasil pelatihan tim?** Ikuti [panduan pemakaian model](DOCKER.md#jika-model-tim-sudah-tersedia), lalu jalankan `docker compose up --build full` dan buka [Sela lokal](http://127.0.0.1:8893/).
+
+Jika Python dan dependensi [requirements.txt](requirements.txt) sudah terpasang, jalankan perintah berikut dari direktori proyek. Python dapat memakai GPU CUDA yang tersedia. Ganti lokasi CSV sesuai komputer Anda.
+
+~~~shell
+python sela.py train all --csv "data/anotasi.csv"
+python sela.py list
+python sela.py serve
+~~~
+
+Buka [halaman perbandingan lokal](http://127.0.0.1:8893/) dan masukkan ulasan. Untuk melatih satu model, ganti `all` dengan kodenya, misalnya `M11`. Pilihan `classic` melatih M01–M05. Untuk prediksi lewat terminal gunakan `python sela.py predict M11 "Tehnya harum tapi tutup gelasnya bocor."`
+
+Perintah `train` melatih model untuk penggunaan langsung pada semua ulasan yang lolos penyaringan. M11 menggunakan setelan E. Hasil lama dengan kode model dan sidik jari CSV yang sama dipakai kembali. Jika data atau konfigurasi berubah, atur `SELA_MODELS` ke folder baru sebelum melatih dan saat menjalankan layanan. Pengukuran F1 memakai validasi silang tersendiri sesuai bagian [Reproduksi](#reproduksi).
+
 ## Ringkasan untuk diskusi
 
 Validasi silang lima lipatan mencakup 1.726 ulasan, 9.745 keputusan aspek dengan suara mayoritas dan 2.644 pasangan aktif. Pada 11 model utama, IndoBERT M10 mencatat F1 mikro tertinggi (0,7708), sedangkan AspectGate M11 mencatat F1 makro tertinggi (0,4125). Keduanya mengukur pasangan aspek dan sentimen yang tepat.
@@ -52,7 +76,7 @@ $env:HF_HOME = 'D:\ml-cache\huggingface'
 $env:TEMP = 'D:\tmp'
 $env:TMP = $env:TEMP
 python -m pip install --no-cache-dir -r requirements.txt
-python -m unittest -v test_protocol.py test_extensions.py
+python -m unittest -v test_protocol.py test_extensions.py test_sela.py
 python run.py --csv "D:\data\anotasi.csv"
 python run.py --csv "D:\data\anotasi.csv" --refit
 python dashboard.py --open --port 0
