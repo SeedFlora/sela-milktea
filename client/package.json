@@ -1,0 +1,6 @@
+{
+  "name":"sela-visuals",
+  "private":true,
+  "scripts":{"build":"node build.cjs"},
+  "devDependencies":{"three":"0.180.0","echarts":"6.0.0","esbuild":"0.25.11"}
+}

@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.woff2 binary
+*.glb binary
+*.png binary
+site/assets/svm.json binary
+site/assets/*.js -diff
+site/assets/*-LICENSE.txt -diff

@@ -1,0 +1,157 @@
+# Sentimen multilabel pada ulasan teh susu
+
+Repositori ini menyediakan eksperimen validasi silang, ringkasan agregat, pengujian, dan dasbor lokal. Satu teks menghasilkan enam keadaan. Setiap aspek yang hadir memiliki satu polaritas. Pasangan aspek dan polaritas membentuk 24 indikator yang saling eksklusif di dalam setiap aspek.
+
+[Buka dasbor Sela](https://sela-aspectgate.vercel.app/) · [Hasil 11 model](results/summary.csv) · [Eksperimen lanjutan](results/extensions.csv) · [Hasil menurut frekuensi label](results/support_groups.csv)
+
+## Ringkasan untuk diskusi
+
+Validasi silang lima lipatan mencakup 1.726 ulasan, 9.745 keputusan aspek dengan suara mayoritas dan 2.644 pasangan aktif. Pada 11 model utama, IndoBERT M10 mencatat F1 mikro tertinggi (0,7708), sedangkan AspectGate M11 mencatat F1 makro tertinggi (0,4125). Keduanya mengukur pasangan aspek dan sentimen yang tepat.
+
+Pada delapan jenis pasangan dengan kurang dari 20 contoh, M11 mengenali 7 dari 65 kemunculan. Varian J dengan pengayaan teks mengenali 14 dari 65 kemunculan dan mencapai F1 makro 0,4379. Hasil J bersifat eksploratif. Interval 95% perubahan F1 makro terhadap acuan C masih mencakup nol. Varian L memakai usulan sementara hanya pada data latih. Semua hasil uji mengabaikan 611 sel tanpa mayoritas.
+
+Untuk memeriksa temuan tersebut, buka **Eksperimen M11** di dasbor dan pilih **F–L · Eksplorasi**. Model yang dipakai untuk mencoba ulasan ditampilkan di kolom **Model prediksi**. Angka evaluasi berasal dari prediksi di luar data latih masing-masing lipatan.
+
+## Melihat hasil
+
+Unduhan publik berisi kode, dependensi terkunci untuk modul visual, dan hasil agregat. Data anotasi, teks ulasan, bobot model, aset biner, serta naskah disimpan terpisah. Gunakan Python 3.13 untuk memeriksa hasil. Pemeriksaan angka berikut dapat dijalankan tanpa data sumber, GPU, atau pelatihan.
+
+~~~shell
+python scripts/verify_results.py
+~~~
+
+Untuk menjalankan dasbor lokal, gunakan Node.js 24 untuk membangun modul grafik dan animasi. Skrip prepare_visuals.py mengambil empat aset visual dari dasbor Sela dan memeriksa SHA-256 sebelum menyimpannya. Skrip tersebut tidak mengunduh model. Di Windows, arahkan cache npm ke D: sebelum membangun.
+
+~~~powershell
+$env:npm_config_cache = 'D:\cache\npm'
+npm ci --prefix client
+npm run build --prefix client
+python scripts/prepare_visuals.py
+~~~
+
+Mulai layanan dari direktori ini.
+
+~~~shell
+python dashboard.py --open --port 0
+~~~
+
+Tabel dan grafik memerlukan pustaka standar Python serta berkas results. Untuk prediksi M02 di peramban lokal, buat bobot dari data berizin dengan scripts/export_svm.py. Grafik evaluasi dapat digunakan tanpa bobot. Untuk mencoba prediksi tanpa data lokal, buka dasbor daring melalui tautan di atas. Pilihan IndoBERT muncul bila hasil pelatihan ulang tersedia di komputer lokal bersama pustaka ML. Alamat server dibatasi ke 127.0.0.1. Hentikan dengan Ctrl+C. Jangan memuat berkas model dari sumber yang tidak tepercaya.
+
+## Data lokal
+
+Pemilik data menyediakan CSV UTF-8 yang memuat review_id unik, fase (PILOT atau UTAMA), teks_ulasan_asli serta tiga kelompok kolom berakhiran pengenal penilai yang konsisten. Untuk setiap akhiran X, sediakan scope_X beserta enam kolom aspek berakhiran _X. Nama dasar aspek tercantum pada ASPECTS di dataset.py. Kolom urutan boleh disertakan. Ulasan pada berkas asli harus tetap dalam urutan yang sama saat mereproduksi hasil.
+
+Cakupan memakai product_confirmed, shop_context_only, uncertain, dan out_of_scope. Keadaan memakai TIDAK_DISEBUT, POSITIF, NEGATIF, NETRAL, CAMPURAN, atau sel kosong. Mayoritas minimal dua suara sah. Sel tanpa mayoritas ditandai -1 dan diabaikan. Fase percontohan tidak ikut pelatihan. Teks dideduplikasi sebelum stratifikasi multilabel. Nama penilai, bintang, dan metadata gerai tidak menjadi masukan model.
+
+## Reproduksi
+
+Gunakan lingkungan Python yang sudah memiliki PyTorch sesuai perangkat. Versi uji memakai Python 3.13, PyTorch 2.11.0 CUDA 12.8 dan satu GPU 8 GiB. Jika memakai Windows, arahkan cache model dan sementara ke volume dengan ruang cukup. Model pralatih memakai revisi yang dikunci di net.py. Cache kosong memerlukan unduhan model dan ruang beberapa GB. Tanpa GPU, pelatihan berjalan pada CPU dan membutuhkan waktu lebih panjang.
+
+~~~powershell
+$env:HF_HOME = 'D:\ml-cache\huggingface'
+$env:TEMP = 'D:\tmp'
+$env:TMP = $env:TEMP
+python -m pip install --no-cache-dir -r requirements.txt
+python -m unittest -v test_protocol.py test_extensions.py
+python run.py --csv "D:\data\anotasi.csv"
+python run.py --csv "D:\data\anotasi.csv" --refit
+python dashboard.py --open --port 0
+~~~
+
+Ganti lokasi CSV sesuai data yang dimiliki. Perintah pertama run.py menghasilkan ulang ringkasan di results dan keluaran per ulasan di private. Opsi --aggregate hanya menghitung ulang ringkasan dari prediksi privat yang sudah lengkap. Opsi --refit melatih ulang pemenang F1 mikro utama dan model usulan dengan dan tanpa bobot latih untuk demonstrasi. Untuk eksperimen lain gunakan --private dan --results dengan folder baru. Untuk meninjau folder alternatif gunakan dashboard.py --results dan setel MILKTEA_PRIVATE ke direktori privat terkait.
+
+## Cara membaca berkas
+
+| Berkas di results | Isi |
+| --- | --- |
+| summary.csv | 11 konfigurasi utama, metrik dari seluruh prediksi uji gabungan, waktu dan indeks biaya |
+| folds.csv | 55 baris pengujian pada lima lipatan |
+| aspects.csv | Dukungan, F1 deteksi, F1 pasangan dan tiga jenis kesalahan pada enam aspek |
+| classes.csv | Rincian 30 keadaan per model termasuk tidak disebut |
+| subsets.csv | Produk, gerai, enam sel sah, dan ulasan dengan sedikitnya dua aspek aktif |
+| bootstrap.csv | Interval 95% mikro dari 5.000 sampel berpasangan, selisih M11 dikurangi tiap pembanding |
+| agreement.csv | Alfa nominal dan interval dari 2.000 pengambilan ulang sebelum seleksi suara |
+| ablation.csv | Lima setelan internal M11, kolom control menentukan pembanding selisih |
+| polarity.csv | Prediksi per polaritas dengan syarat aspek juga benar |
+| sensitivity.csv | Interval eksploratif tambahan dengan resampling multinomial dan 24 posisi makro tetap |
+
+M01–M05 memakai TF-IDF kata dan karakter. M06–M09 menggunakan pengode beku dan regresi logistik. M10 menyetel IndoBERT P2 dengan enam keluaran langsung. M11 menambahkan kueri tiap aspek dan gerbang lokal serta global. Dalam tabel utama M11 menggunakan E.
+
+| Kode | Penanda aspek | Bobot latih | Koreksi polaritas |
+| --- | --- | --- | --- |
+| A | Tidak | Tidak | Tidak |
+| B | Ya | Tidak | Tidak |
+| C | Ya | Tidak | Ya |
+| D | Ya | Ya | Tidak |
+| E | Ya | Ya | Ya |
+
+B dan C berbagi parameter, demikian pula D dan E. Seluruh frekuensi dihitung hanya dari target sah data latih pada tiap lipatan. Skor makro utama adalah rata-rata F1 pasangan dengan dukungan acuan. Dalam pemeriksaan tambahan macro24, pasangan tanpa acuan dan tanpa prediksi pada ulangan dihitung nol. Selisih kecil antarinterval mikro dapat terjadi karena urutan sampel ulang berbeda. Pemilihan varian setelah evaluasi bersifat eksploratif. Pembagian dilakukan per ulasan dan tidak menjamin pemisahan gerai atau waktu.
+
+Waktu latih mencakup pembentukan fitur tanpa waktu muat awal. Waktu inferensi adalah median tiga pemrosesan seluruh data uji dibagi jumlah ulasan, dirata-ratakan antarlipatan. RAM adalah RSS proses, GPU adalah puncak alokasi tensor. CBI memakai bobot F1 mikro 0,7 ditambah tiga efisiensi berbobot 0,1 berdasarkan min–maks log(1+biaya). Komponen memori memakai jumlah puncak RAM dan GPU. Indeks berubah sesuai perangkat dan kumpulan pembanding. Variasi numerik GPU dan waktu eksekusi dapat terjadi.
+
+## Menjelajahi dasbor Sela
+
+Ketik ulasan atau pilih contoh, lalu gunakan tombol Analisis ulasan. M02 dijalankan di peramban. Pada komputer penelitian, M10 dan M11 dapat dipanggil dari layanan loopback Python. Setelan awal dasbor adalah M02. M11 di tabel peringkat menggunakan E. Angka evaluasi berasal dari data uji pada lima lipatan yang sama. Contoh pada formulir hanya untuk demonstrasi.
+
+Tombol Aduk boba menggerakkan isi gelas. Klik gelas atau Putar 360° untuk melihat seluruh sisinya. Geser secara mendatar untuk memutar gelas. Ketika tombol putar mendapat fokus, panah kiri dan kanan memutar gelas dan Home mengembalikannya ke depan. Gerak berhenti saat bagian ini tidak terlihat atau pengguna mengaktifkan pengurangan gerak. Jika WebGL 2 tidak tersedia, halaman memakai gambar hasil render Blender.
+
+| Tampilan | Cara menelusuri hasil |
+|---|---|
+| Kinerja | Pilih cakupan dan ukuran. Klik batang untuk melihat kelima lipatan atau jumlah kesalahan pada subkelompok. |
+| Peta sentimen | Pilih satu dari 24 sel, lalu bandingkan jumlah acuan, prediksi, dan prediksi benar. |
+| Pola kesalahan | Bandingkan model untuk aspek yang sama. Klik batang di sebelahnya untuk mengganti aspek. |
+| Biaya komputasi | Bandingkan biaya dan F1, lalu ubah bobot F1 mikro dalam indeks CBI. |
+| Eksperimen M11 | Periksa perubahan lima varian dan konsekuensinya pada kelas campuran. |
+| Anotasi | Bandingkan alfa dengan proporsi tiga penilai yang sepakat penuh. |
+
+Unduh CSV menyalin tabel yang sedang tampil sesuai penyaringan dan urutan. Teks yang diketik tidak dimasukkan ke berkas unduhan.
+
+## Memperbarui dan menguji situs
+
+Setelah langkah persiapan, halaman dilayani dari folder site. [Panduan Vercel](DEPLOY.md) dan [panduan Supabase](supabase/README.md) memuat cara menyiapkan layanan, migrasi, dan hak akses. Untuk memperbarui salinan angka dan bobot ringan, jalankan dari akar repositori dengan Node.js 24 dan pustaka Python penelitian.
+
+~~~powershell
+python scripts/seed_results.py
+python scripts/verify_results.py
+python scripts/export_svm.py "D:\data\anotasi.csv" --check
+python scripts/test_site.py
+~~~
+
+Opsi --check membandingkan seluruh keputusan Python dengan JavaScript melalui aliran masukan lokal ke Node.js. Pada korpus ini 10.356 keputusan identik termasuk sel yang tidak dipakai pada evaluasi. Uji kesetaraan tersebut berbeda dari validasi silang. Skrip pengisian basis data hanya mengirim ringkasan jika dipanggil dengan --push dan variabel lingkungan terkait.
+
+Untuk mengubah tampilan, sunting site/index.html, site/style.css, atau site/app.js. Kode sumber Three.js dan Apache ECharts ada di client. Bundel terkompilasi serta font DM Sans dan Fraunces dilayani dari situs sendiri. Lisensi aset ada di site/assets. Jalankan langkah berikut hanya untuk membangun ulang modul visual.
+
+~~~powershell
+$env:npm_config_cache = 'D:\cache\npm'
+npm ci --prefix client
+npm run build --prefix client
+~~~
+
+Blender 5.1 dapat meregenerasi objek dengan perintah berikut dari akar repositori. Ganti nama program dengan lokasi Blender jika diperlukan.
+
+~~~powershell
+blender -b --factory-startup -P scene/build_sela.py
+Copy-Item -LiteralPath scene/sela.glb -Destination site/assets/sela.glb
+~~~
+
+## Eksperimen F hingga L
+
+Analisis tambahan mengikuti lima lipatan utama. F menambahkan kontras label pada C, G memakai kerugian asimetris pada deteksi aspek, H memakai prototipe dari F, I menaksir ambang per pasangan dari validasi internal FI, J melatih F pada variasi bahasa untuk pasangan langka, dan K merata-ratakan logit F, G, dan J. L memakai usulan label sementara hanya pada data latih. Evaluasi setiap varian memakai 9.745 sel asli. Peringkat utama tetap sebelas model.
+
+Jalankan eksperimen dasar lebih dahulu agar prediksi C dan E tersedia. Kode berikut memakai lokasi contoh. Salin berkas usulan yang telah divalidasi ke private/review.csv hanya di lingkungan penelitian. Berkas privat memuat review_id, aspect, proposed, evidence, reason, confidence, vote1, vote2, vote3, dan candidate. Untuk memvalidasi kembali, jalankan review_data.py dengan satu atau lebih CSV usulan. Jangan memasukkan CSV peninjauan atau keluaran per ulasan ke Git.
+
+~~~powershell
+$csv = 'D:\data\anotasi.csv'
+python extend.py --csv $csv F G FI J
+python extension_results.py --csv $csv --partial
+python review_data.py --csv $csv 'D:\data\usulan.csv'
+python extend.py --csv $csv L
+python extension_results.py --csv $csv
+python refit_extended.py --variant J --csv $csv
+~~~
+
+Untuk pengukuran baru, pilih folder penelitian yang bersih. Hasil per lipatan yang sudah ada dapat dipakai ulang untuk sumber yang sama. Opsi --partial hanya mencetak ringkasan varian yang tersedia. Pemrosesan lengkap memperbarui results/extensions.csv, results/extension_folds.csv, results/thresholds.csv, results/support_groups.csv, dan site/extensions.json. Interval 95% atas perubahan F1 makro memakai 5.000 sampel ulang berpasangan dari ulasan dan tidak mengoreksi pemilihan varian. Skor label langka memakai delapan pasangan dengan kurang dari 20 kemunculan. Berkas private/space_j memuat hasil pelatihan ulang penuh, terpisah dari pengukuran validasi silang.
+
+## Batas distribusi
+
+Data dan bobot pelatihan tidak disertakan. Jangan melakukan commit atas hasil inferensi per ulasan atau berkas dari folder private. Arsip publik menyertakan laporan agregat untuk pemeriksaan skor. Reproduksi pelatihan memerlukan data berizin dengan skema yang dijelaskan di atas.
