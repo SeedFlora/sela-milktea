@@ -4,6 +4,16 @@ Repositori ini menyediakan eksperimen validasi silang, ringkasan agregat, penguj
 
 [Buka dasbor Sela](https://sela-aspectgate.vercel.app/) · [Hasil 11 model](results/summary.csv) · [Eksperimen lanjutan](results/extensions.csv) · [Hasil menurut frekuensi label](results/support_groups.csv)
 
+## Menelusuri AspectGate dari ulasan sampai prediksi
+
+[Buka berkas animasi](Animasi%20AspectGate.html), klik **Download raw file** di GitHub, lalu buka HTML yang sudah diunduh di Chrome atau Edge. Setelah diunduh, animasi berjalan tanpa internet, Python, atau Docker.
+
+1. Pilih ulasan **Antrean lama** dan aspek **Pelayanan**, lalu tekan **Putar**. Ikuti perubahan teks menjadi token hingga model menghasilkan enam label.
+2. Pada langkah **Gate**, pilih fitur 2. Di [baris 129–130](net.py#L129-L130), sigmoid mengubah skor 1,8635 menjadi bobot lokal 0,8657. Sisa bobot 0,1343 dipakai untuk ringkasan global. Proporsi ini hanya berlaku untuk fitur tersebut.
+3. Pilih **Bobot seragam** untuk melihat efek penggunaan satu nilai yang sama pada 192 fitur. Kembali ke **Adaptif** untuk melihat bobot asli. Tab **Baca net.py** memuat penjelasan tiap baris kode.
+
+Animasi menggunakan hasil perhitungan AspectGate M11 E pada empat ulasan rekaan. Perubahan skor dalam simulasi ini belum menunjukkan pengaruh gate terhadap F1. Untuk memprediksi ulasan baru, gunakan layanan di bawah.
+
 ## Mencoba model
 
 | Tujuan | Cara |
