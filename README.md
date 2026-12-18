@@ -11,6 +11,7 @@ Repositori ini menyediakan eksperimen validasi silang, ringkasan agregat, penguj
 1. Pilih ulasan **Antrean lama** dan aspek **Pelayanan**, lalu tekan **Putar**. Ikuti perubahan teks menjadi token hingga model menghasilkan enam label.
 2. Pada langkah **Gate**, pilih fitur 2. Di [baris 129–130](net.py#L129-L130), sigmoid mengubah skor 1,8635 menjadi bobot lokal 0,8657. Sisa bobot 0,1343 dipakai untuk ringkasan global. Proporsi ini hanya berlaku untuk fitur tersebut.
 3. Pilih **Bobot seragam** untuk melihat efek penggunaan satu nilai yang sama pada 192 fitur. Kembali ke **Adaptif** untuk melihat bobot asli. Tab **Baca net.py** memuat penjelasan tiap baris kode.
+4. Buka tab **Rumus** untuk menjelajahi 24 topik matematika. Pilih **10 · Sigmoid** dan tekan **Putar hitungan**. Geser skor ke 0 dan periksa apakah porsi lokal dan global masing-masing menjadi 50%. Tekan **Atur ulang** untuk kembali ke angka awal.
 
 Animasi menggunakan hasil perhitungan AspectGate M11 E pada empat ulasan rekaan. Perubahan skor dalam simulasi ini belum menunjukkan pengaruh gate terhadap F1. Untuk memprediksi ulasan baru, gunakan layanan di bawah.
 
