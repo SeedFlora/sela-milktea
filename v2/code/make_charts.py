@@ -216,8 +216,8 @@ plt.close(fig)
 fig, ax = plt.subplots(figsize=(6.8, 4.1))
 offsets = {
     'M01 TF-IDF + LR':              (14, 15,  'left',  True),
-    'M02 TF-IDF + SVM':             (14, -9,  'left',  True),
-    'M03 TF-IDF + Ridge':           (10, -5,  'left',  False),
+    'M02 TF-IDF + SVM':             (8, -14,  'left',  True),
+    'M03 TF-IDF + Ridge':           (10, -7,  'left',  False),
     'M04 TF-IDF + CNB':             (10, -3,  'left',  False),
     'M05 TF-IDF + Extra Trees':     (12, 8,   'left',  True),
     'M06 mBERT + LR':               (-9, -3,  'right', False),
