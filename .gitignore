@@ -95,6 +95,17 @@ node_modules/
 !/v2/results/ringkasan_model_variant.csv
 !/v2/results/runs_classic.csv
 !/v2/results/runs_ft.csv
+!/v2/dashboard/
+!/v2/dashboard/server_v2.py
+!/v2/dashboard/site/
+!/v2/dashboard/site/index.html
+!/v2/dashboard/site/app.js
+!/v2/dashboard/site/style.css
+!/v2/dashboard/site/sela.svg
+!/v2/dashboard/site/aggregate_v2.json
+!/v2/dashboard/site/assets/
+!/v2/dashboard/site/assets/*-LICENSE.txt
+!/v2/dashboard/site/assets/*-NOTICE.txt
 # Generated files stay local
 *.glb
 *.png

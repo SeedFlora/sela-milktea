@@ -1,0 +1,1881 @@
+{
+ "source": "local",
+ "winner": "AspectGate",
+ "summary": [
+  {
+   "model": "Logistic Regression",
+   "variant": "Class Weighting",
+   "f1": 0.9226123559387548,
+   "f1_pool": 0.9226804123711341,
+   "sd": 0.0136277549962935,
+   "precision": 0.9470899470899471,
+   "recall": 0.8994974874371859,
+   "exact": 0.8249336870026526,
+   "tp": 1432,
+   "fp": 80,
+   "fn": 160,
+   "fit_s": 0.8283844400022644,
+   "infer_ms": 0.1247614572433872,
+   "n": 1131,
+   "cells": 4524,
+   "active_labels": 1592
+  },
+  {
+   "model": "Linear SVM",
+   "variant": "Class Weighting",
+   "f1": 0.9223246958468084,
+   "f1_pool": 0.9223300970873787,
+   "sd": 0.0102406628263536,
+   "precision": 0.9512683578104139,
+   "recall": 0.8951005025125628,
+   "exact": 0.8249336870026526,
+   "tp": 1425,
+   "fp": 73,
+   "fn": 167,
+   "fit_s": 0.2008548399928258,
+   "infer_ms": 0.12789369887265,
+   "n": 1131,
+   "cells": 4524,
+   "active_labels": 1592
+  },
+  {
+   "model": "Ridge Classifier",
+   "variant": "Class Weighting",
+   "f1": 0.9022518755338071,
+   "f1_pool": 0.90234375,
+   "sd": 0.0154710605445682,
+   "precision": 0.9364864864864865,
+   "recall": 0.8706030150753769,
+   "exact": 0.7816091954022989,
+   "tp": 1386,
+   "fp": 94,
+   "fn": 206,
+   "fit_s": 0.2637487000029068,
+   "infer_ms": 0.1251323110399147,
+   "n": 1131,
+   "cells": 4524,
+   "active_labels": 1592
+  },
+  {
+   "model": "Complement Naive Bayes",
+   "variant": "Tanpa penanganan",
+   "f1": 0.8092624355668502,
+   "f1_pool": 0.8092626447288239,
+   "sd": 0.0027264553314285,
+   "precision": 0.7857988165680473,
+   "recall": 0.8341708542713567,
+   "exact": 0.5755968169761273,
+   "tp": 1328,
+   "fp": 362,
+   "fn": 264,
+   "fit_s": 0.1426927599997725,
+   "infer_ms": 0.1233815578333677,
+   "n": 1131,
+   "cells": 4524,
+   "active_labels": 1592
+  },
+  {
+   "model": "Extra Trees",
+   "variant": "SMOTE",
+   "f1": 0.918985063369836,
+   "f1_pool": 0.9188506473002842,
+   "sd": 0.0162792301765809,
+   "precision": 0.9238095238095239,
+   "recall": 0.9139447236180904,
+   "exact": 0.8231653404067197,
+   "tp": 1455,
+   "fp": 120,
+   "fn": 137,
+   "fit_s": 1.1445571800053584,
+   "infer_ms": 0.5795926774743414,
+   "n": 1131,
+   "cells": 4524,
+   "active_labels": 1592
+  },
+  {
+   "model": "mBERT + LR",
+   "variant": "Tanpa penanganan",
+   "f1": 0.835448445558,
+   "f1_pool": 0.835509138381201,
+   "sd": 0.0147633022726778,
+   "precision": 0.8695652173913043,
+   "recall": 0.8040201005025126,
+   "exact": 0.6631299734748011,
+   "tp": 1280,
+   "fp": 192,
+   "fn": 312,
+   "fit_s": 2.819451560004381,
+   "infer_ms": 2.854830092105939,
+   "n": 1131,
+   "cells": 4524,
+   "active_labels": 1592
+  },
+  {
+   "model": "XLM-R + LR",
+   "variant": "Random Oversampling",
+   "f1": 0.884948780426782,
+   "f1_pool": 0.8849169018501097,
+   "sd": 0.0157698352654557,
+   "precision": 0.8835316217908579,
+   "recall": 0.8863065326633166,
+   "exact": 0.7276746242263483,
+   "tp": 1411,
+   "fp": 186,
+   "fn": 181,
+   "fit_s": 2.4373685800004745,
+   "infer_ms": 2.265654122933008,
+   "n": 1131,
+   "cells": 4524,
+   "active_labels": 1592
+  },
+  {
+   "model": "IndoBERTweet + LR",
+   "variant": "SMOTE",
+   "f1": 0.8767066596023619,
+   "f1_pool": 0.876720901126408,
+   "sd": 0.0031240507528943,
+   "precision": 0.8734413965087282,
+   "recall": 0.8800251256281407,
+   "exact": 0.7170645446507515,
+   "tp": 1401,
+   "fp": 203,
+   "fn": 191,
+   "fit_s": 2.6804053199914053,
+   "infer_ms": 2.4165185343285667,
+   "n": 1131,
+   "cells": 4524,
+   "active_labels": 1592
+  },
+  {
+   "model": "IndoBERT P2 + LR",
+   "variant": "Tanpa penanganan",
+   "f1": 0.8878083446519061,
+   "f1_pool": 0.8878048780487805,
+   "sd": 0.0093665374223094,
+   "precision": 0.9204315576534052,
+   "recall": 0.8574120603015075,
+   "exact": 0.7550839964633068,
+   "tp": 1365,
+   "fp": 118,
+   "fn": 227,
+   "fit_s": 2.312851380003849,
+   "infer_ms": 2.2783604414870124,
+   "n": 1131,
+   "cells": 4524,
+   "active_labels": 1592
+  },
+  {
+   "model": "Standard IndoBERT",
+   "variant": "Koreksi logit",
+   "f1": 0.943803427745556,
+   "f1_pool": 0.9437283872995913,
+   "sd": 0.00849104898743,
+   "precision": 0.9446192573945877,
+   "recall": 0.9428391959798995,
+   "exact": 0.8664898320070734,
+   "tp": 1501,
+   "fp": 88,
+   "fn": 91,
+   "fit_s": 21.098577400000067,
+   "infer_ms": 2.352539722837629,
+   "n": 1131,
+   "cells": 4524,
+   "active_labels": 1592
+  },
+  {
+   "model": "AspectGate",
+   "variant": "Random Oversampling",
+   "f1": 0.9498774873731334,
+   "f1_pool": 0.949874686716792,
+   "sd": 0.0039236899499797,
+   "precision": 0.9475,
+   "recall": 0.9522613065326633,
+   "exact": 0.8797524314765695,
+   "tp": 1516,
+   "fp": 84,
+   "fn": 76,
+   "fit_s": 31.26417354000441,
+   "infer_ms": 2.8231988869736377,
+   "n": 1131,
+   "cells": 4524,
+   "active_labels": 1592
+  }
+ ],
+ "folds": [
+  {
+   "model": "Logistic Regression",
+   "fold": 1,
+   "f1": 0.9314194577352471,
+   "n_test": 227
+  },
+  {
+   "model": "Logistic Regression",
+   "fold": 2,
+   "f1": 0.9223140495867768,
+   "n_test": 226
+  },
+  {
+   "model": "Logistic Regression",
+   "fold": 3,
+   "f1": 0.9146537842190016,
+   "n_test": 226
+  },
+  {
+   "model": "Logistic Regression",
+   "fold": 4,
+   "f1": 0.9049919484702094,
+   "n_test": 226
+  },
+  {
+   "model": "Logistic Regression",
+   "fold": 5,
+   "f1": 0.9396825396825396,
+   "n_test": 226
+  },
+  {
+   "model": "Linear SVM",
+   "fold": 1,
+   "f1": 0.927536231884058,
+   "n_test": 227
+  },
+  {
+   "model": "Linear SVM",
+   "fold": 2,
+   "f1": 0.9205298013245032,
+   "n_test": 226
+  },
+  {
+   "model": "Linear SVM",
+   "fold": 3,
+   "f1": 0.9137380191693292,
+   "n_test": 226
+  },
+  {
+   "model": "Linear SVM",
+   "fold": 4,
+   "f1": 0.912621359223301,
+   "n_test": 226
+  },
+  {
+   "model": "Linear SVM",
+   "fold": 5,
+   "f1": 0.9371980676328504,
+   "n_test": 226
+  },
+  {
+   "model": "Ridge Classifier",
+   "fold": 1,
+   "f1": 0.9201277955271564,
+   "n_test": 227
+  },
+  {
+   "model": "Ridge Classifier",
+   "fold": 2,
+   "f1": 0.9039735099337748,
+   "n_test": 226
+  },
+  {
+   "model": "Ridge Classifier",
+   "fold": 3,
+   "f1": 0.8867313915857605,
+   "n_test": 226
+  },
+  {
+   "model": "Ridge Classifier",
+   "fold": 4,
+   "f1": 0.886326194398682,
+   "n_test": 226
+  },
+  {
+   "model": "Ridge Classifier",
+   "fold": 5,
+   "f1": 0.9141004862236628,
+   "n_test": 226
+  },
+  {
+   "model": "Complement Naive Bayes",
+   "fold": 1,
+   "f1": 0.8083209509658247,
+   "n_test": 227
+  },
+  {
+   "model": "Complement Naive Bayes",
+   "fold": 2,
+   "f1": 0.8069620253164557,
+   "n_test": 226
+  },
+  {
+   "model": "Complement Naive Bayes",
+   "fold": 3,
+   "f1": 0.8135593220338984,
+   "n_test": 226
+  },
+  {
+   "model": "Complement Naive Bayes",
+   "fold": 4,
+   "f1": 0.8072289156626506,
+   "n_test": 226
+  },
+  {
+   "model": "Complement Naive Bayes",
+   "fold": 5,
+   "f1": 0.8102409638554217,
+   "n_test": 226
+  },
+  {
+   "model": "Extra Trees",
+   "fold": 1,
+   "f1": 0.9354330708661416,
+   "n_test": 227
+  },
+  {
+   "model": "Extra Trees",
+   "fold": 2,
+   "f1": 0.9260450160771704,
+   "n_test": 226
+  },
+  {
+   "model": "Extra Trees",
+   "fold": 3,
+   "f1": 0.9053627760252366,
+   "n_test": 226
+  },
+  {
+   "model": "Extra Trees",
+   "fold": 4,
+   "f1": 0.8981481481481481,
+   "n_test": 226
+  },
+  {
+   "model": "Extra Trees",
+   "fold": 5,
+   "f1": 0.929936305732484,
+   "n_test": 226
+  },
+  {
+   "model": "mBERT + LR",
+   "fold": 1,
+   "f1": 0.8553054662379421,
+   "n_test": 227
+  },
+  {
+   "model": "mBERT + LR",
+   "fold": 2,
+   "f1": 0.840531561461794,
+   "n_test": 226
+  },
+  {
+   "model": "mBERT + LR",
+   "fold": 3,
+   "f1": 0.8346972176759411,
+   "n_test": 226
+  },
+  {
+   "model": "mBERT + LR",
+   "fold": 4,
+   "f1": 0.8144499178981938,
+   "n_test": 226
+  },
+  {
+   "model": "mBERT + LR",
+   "fold": 5,
+   "f1": 0.832258064516129,
+   "n_test": 226
+  },
+  {
+   "model": "XLM-R + LR",
+   "fold": 1,
+   "f1": 0.8664596273291926,
+   "n_test": 227
+  },
+  {
+   "model": "XLM-R + LR",
+   "fold": 2,
+   "f1": 0.8935483870967742,
+   "n_test": 226
+  },
+  {
+   "model": "XLM-R + LR",
+   "fold": 3,
+   "f1": 0.9032258064516128,
+   "n_test": 226
+  },
+  {
+   "model": "XLM-R + LR",
+   "fold": 4,
+   "f1": 0.8705148205928237,
+   "n_test": 226
+  },
+  {
+   "model": "XLM-R + LR",
+   "fold": 5,
+   "f1": 0.8909952606635071,
+   "n_test": 226
+  },
+  {
+   "model": "IndoBERTweet + LR",
+   "fold": 1,
+   "f1": 0.8763358778625954,
+   "n_test": 227
+  },
+  {
+   "model": "IndoBERTweet + LR",
+   "fold": 2,
+   "f1": 0.8762214983713354,
+   "n_test": 226
+  },
+  {
+   "model": "IndoBERTweet + LR",
+   "fold": 3,
+   "f1": 0.8730650154798761,
+   "n_test": 226
+  },
+  {
+   "model": "IndoBERTweet + LR",
+   "fold": 4,
+   "f1": 0.8817204301075269,
+   "n_test": 226
+  },
+  {
+   "model": "IndoBERTweet + LR",
+   "fold": 5,
+   "f1": 0.8761904761904762,
+   "n_test": 226
+  },
+  {
+   "model": "IndoBERT P2 + LR",
+   "fold": 1,
+   "f1": 0.8789808917197452,
+   "n_test": 227
+  },
+  {
+   "model": "IndoBERT P2 + LR",
+   "fold": 2,
+   "f1": 0.88,
+   "n_test": 226
+  },
+  {
+   "model": "IndoBERT P2 + LR",
+   "fold": 3,
+   "f1": 0.8892508143322475,
+   "n_test": 226
+  },
+  {
+   "model": "IndoBERT P2 + LR",
+   "fold": 4,
+   "f1": 0.8885298869143781,
+   "n_test": 226
+  },
+  {
+   "model": "IndoBERT P2 + LR",
+   "fold": 5,
+   "f1": 0.9022801302931596,
+   "n_test": 226
+  },
+  {
+   "model": "Standard IndoBERT",
+   "fold": 1,
+   "f1": 0.9422776911076444,
+   "n_test": 227
+  },
+  {
+   "model": "Standard IndoBERT",
+   "fold": 2,
+   "f1": 0.9548387096774194,
+   "n_test": 226
+  },
+  {
+   "model": "Standard IndoBERT",
+   "fold": 3,
+   "f1": 0.9341692789968652,
+   "n_test": 226
+  },
+  {
+   "model": "Standard IndoBERT",
+   "fold": 4,
+   "f1": 0.937888198757764,
+   "n_test": 226
+  },
+  {
+   "model": "Standard IndoBERT",
+   "fold": 5,
+   "f1": 0.9498432601880876,
+   "n_test": 226
+  },
+  {
+   "model": "AspectGate",
+   "fold": 1,
+   "f1": 0.9489953632148376,
+   "n_test": 227
+  },
+  {
+   "model": "AspectGate",
+   "fold": 2,
+   "f1": 0.9522292993630572,
+   "n_test": 226
+  },
+  {
+   "model": "AspectGate",
+   "fold": 3,
+   "f1": 0.9433962264150944,
+   "n_test": 226
+  },
+  {
+   "model": "AspectGate",
+   "fold": 4,
+   "f1": 0.9517884914463453,
+   "n_test": 226
+  },
+  {
+   "model": "AspectGate",
+   "fold": 5,
+   "f1": 0.9529780564263324,
+   "n_test": 226
+  }
+ ],
+ "aspects": [
+  {
+   "model": "Logistic Regression",
+   "aspect": "rasa_produk",
+   "support": 523,
+   "f1_pair": 0.9369544131910766,
+   "f1_aspect": 0.9369544131910766,
+   "missed": 40,
+   "spurious": 25,
+   "wrong_polarity": 0
+  },
+  {
+   "model": "Logistic Regression",
+   "aspect": "harga_nilai",
+   "support": 117,
+   "f1_pair": 0.8148148148148148,
+   "f1_aspect": 0.8148148148148148,
+   "missed": 29,
+   "spurious": 11,
+   "wrong_polarity": 0
+  },
+  {
+   "model": "Logistic Regression",
+   "aspect": "pelayanan",
+   "support": 674,
+   "f1_pair": 0.9276018099547512,
+   "f1_aspect": 0.9562594268476622,
+   "missed": 40,
+   "spurious": 18,
+   "wrong_polarity": 19
+  },
+  {
+   "model": "Logistic Regression",
+   "aspect": "tempat_suasana",
+   "support": 278,
+   "f1_pair": 0.9265536723163842,
+   "f1_aspect": 0.9265536723163842,
+   "missed": 32,
+   "spurious": 7,
+   "wrong_polarity": 0
+  },
+  {
+   "model": "Linear SVM",
+   "aspect": "rasa_produk",
+   "support": 523,
+   "f1_pair": 0.933852140077821,
+   "f1_aspect": 0.933852140077821,
+   "missed": 43,
+   "spurious": 25,
+   "wrong_polarity": 0
+  },
+  {
+   "model": "Linear SVM",
+   "aspect": "harga_nilai",
+   "support": 117,
+   "f1_pair": 0.8058252427184466,
+   "f1_aspect": 0.8058252427184466,
+   "missed": 34,
+   "spurious": 6,
+   "wrong_polarity": 0
+  },
+  {
+   "model": "Linear SVM",
+   "aspect": "pelayanan",
+   "support": 674,
+   "f1_pair": 0.9291101055806938,
+   "f1_aspect": 0.9562594268476622,
+   "missed": 40,
+   "spurious": 18,
+   "wrong_polarity": 18
+  },
+  {
+   "model": "Linear SVM",
+   "aspect": "tempat_suasana",
+   "support": 278,
+   "f1_pair": 0.9283018867924528,
+   "f1_aspect": 0.9283018867924528,
+   "missed": 32,
+   "spurious": 6,
+   "wrong_polarity": 0
+  },
+  {
+   "model": "Ridge Classifier",
+   "aspect": "rasa_produk",
+   "support": 523,
+   "f1_pair": 0.9144542772861357,
+   "f1_aspect": 0.9144542772861357,
+   "missed": 58,
+   "spurious": 29,
+   "wrong_polarity": 0
+  },
+  {
+   "model": "Ridge Classifier",
+   "aspect": "harga_nilai",
+   "support": 117,
+   "f1_pair": 0.822429906542056,
+   "f1_aspect": 0.822429906542056,
+   "missed": 29,
+   "spurious": 9,
+   "wrong_polarity": 0
+  },
+  {
+   "model": "Ridge Classifier",
+   "aspect": "pelayanan",
+   "support": 674,
+   "f1_pair": 0.9103343465045592,
+   "f1_aspect": 0.9331306990881459,
+   "missed": 60,
+   "spurious": 28,
+   "wrong_polarity": 15
+  },
+  {
+   "model": "Ridge Classifier",
+   "aspect": "tempat_suasana",
+   "support": 278,
+   "f1_pair": 0.8914285714285715,
+   "f1_aspect": 0.8914285714285715,
+   "missed": 44,
+   "spurious": 13,
+   "wrong_polarity": 0
+  },
+  {
+   "model": "Complement Naive Bayes",
+   "aspect": "rasa_produk",
+   "support": 523,
+   "f1_pair": 0.8584643848288621,
+   "f1_aspect": 0.8584643848288621,
+   "missed": 59,
+   "spurious": 94,
+   "wrong_polarity": 0
+  },
+  {
+   "model": "Complement Naive Bayes",
+   "aspect": "harga_nilai",
+   "support": 117,
+   "f1_pair": 0.43781094527363185,
+   "f1_aspect": 0.43781094527363185,
+   "missed": 73,
+   "spurious": 40,
+   "wrong_polarity": 0
+  },
+  {
+   "model": "Complement Naive Bayes",
+   "aspect": "pelayanan",
+   "support": 674,
+   "f1_pair": 0.8211267605633803,
+   "f1_aspect": 0.8577464788732394,
+   "missed": 65,
+   "spurious": 137,
+   "wrong_polarity": 26
+  },
+  {
+   "model": "Complement Naive Bayes",
+   "aspect": "tempat_suasana",
+   "support": 278,
+   "f1_pair": 0.8172413793103448,
+   "f1_aspect": 0.8172413793103448,
+   "missed": 41,
+   "spurious": 65,
+   "wrong_polarity": 0
+  },
+  {
+   "model": "Extra Trees",
+   "aspect": "rasa_produk",
+   "support": 523,
+   "f1_pair": 0.9433962264150944,
+   "f1_aspect": 0.9433962264150944,
+   "missed": 23,
+   "spurious": 37,
+   "wrong_polarity": 0
+  },
+  {
+   "model": "Extra Trees",
+   "aspect": "harga_nilai",
+   "support": 117,
+   "f1_pair": 0.8207547169811321,
+   "f1_aspect": 0.8207547169811321,
+   "missed": 30,
+   "spurious": 8,
+   "wrong_polarity": 0
+  },
+  {
+   "model": "Extra Trees",
+   "aspect": "pelayanan",
+   "support": 674,
+   "f1_pair": 0.9072011878247959,
+   "f1_aspect": 0.9621380846325167,
+   "missed": 26,
+   "spurious": 25,
+   "wrong_polarity": 37
+  },
+  {
+   "model": "Extra Trees",
+   "aspect": "tempat_suasana",
+   "support": 278,
+   "f1_pair": 0.9379562043795621,
+   "f1_aspect": 0.9379562043795621,
+   "missed": 21,
+   "spurious": 13,
+   "wrong_polarity": 0
+  },
+  {
+   "model": "mBERT + LR",
+   "aspect": "rasa_produk",
+   "support": 523,
+   "f1_pair": 0.8692307692307693,
+   "f1_aspect": 0.8692307692307693,
+   "missed": 71,
+   "spurious": 65,
+   "wrong_polarity": 0
+  },
+  {
+   "model": "mBERT + LR",
+   "aspect": "harga_nilai",
+   "support": 117,
+   "f1_pair": 0.4121212121212121,
+   "f1_aspect": 0.4121212121212121,
+   "missed": 83,
+   "spurious": 14,
+   "wrong_polarity": 0
+  },
+  {
+   "model": "mBERT + LR",
+   "aspect": "pelayanan",
+   "support": 674,
+   "f1_pair": 0.8738872403560831,
+   "f1_aspect": 0.9109792284866469,
+   "missed": 60,
+   "spurious": 60,
+   "wrong_polarity": 25
+  },
+  {
+   "model": "mBERT + LR",
+   "aspect": "tempat_suasana",
+   "support": 278,
+   "f1_pair": 0.8023483365949119,
+   "f1_aspect": 0.8023483365949119,
+   "missed": 73,
+   "spurious": 28,
+   "wrong_polarity": 0
+  },
+  {
+   "model": "XLM-R + LR",
+   "aspect": "rasa_produk",
+   "support": 523,
+   "f1_pair": 0.9082125603864735,
+   "f1_aspect": 0.9082125603864735,
+   "missed": 53,
+   "spurious": 42,
+   "wrong_polarity": 0
+  },
+  {
+   "model": "XLM-R + LR",
+   "aspect": "harga_nilai",
+   "support": 117,
+   "f1_pair": 0.6564885496183206,
+   "f1_aspect": 0.6564885496183206,
+   "missed": 31,
+   "spurious": 59,
+   "wrong_polarity": 0
+  },
+  {
+   "model": "XLM-R + LR",
+   "aspect": "pelayanan",
+   "support": 674,
+   "f1_pair": 0.9216867469879518,
+   "f1_aspect": 0.9412650602409639,
+   "missed": 49,
+   "spurious": 29,
+   "wrong_polarity": 13
+  },
+  {
+   "model": "XLM-R + LR",
+   "aspect": "tempat_suasana",
+   "support": 278,
+   "f1_pair": 0.8617021276595744,
+   "f1_aspect": 0.8617021276595744,
+   "missed": 35,
+   "spurious": 43,
+   "wrong_polarity": 0
+  },
+  {
+   "model": "IndoBERTweet + LR",
+   "aspect": "rasa_produk",
+   "support": 523,
+   "f1_pair": 0.8893166506256015,
+   "f1_aspect": 0.8893166506256015,
+   "missed": 61,
+   "spurious": 54,
+   "wrong_polarity": 0
+  },
+  {
+   "model": "IndoBERTweet + LR",
+   "aspect": "harga_nilai",
+   "support": 117,
+   "f1_pair": 0.7049808429118773,
+   "f1_aspect": 0.7049808429118773,
+   "missed": 25,
+   "spurious": 52,
+   "wrong_polarity": 0
+  },
+  {
+   "model": "IndoBERTweet + LR",
+   "aspect": "pelayanan",
+   "support": 674,
+   "f1_pair": 0.9123595505617977,
+   "f1_aspect": 0.9363295880149812,
+   "missed": 49,
+   "spurious": 36,
+   "wrong_polarity": 16
+  },
+  {
+   "model": "IndoBERTweet + LR",
+   "aspect": "tempat_suasana",
+   "support": 278,
+   "f1_pair": 0.8484848484848485,
+   "f1_aspect": 0.8484848484848485,
+   "missed": 40,
+   "spurious": 45,
+   "wrong_polarity": 0
+  },
+  {
+   "model": "IndoBERT P2 + LR",
+   "aspect": "rasa_produk",
+   "support": 523,
+   "f1_pair": 0.9069767441860465,
+   "f1_aspect": 0.9069767441860465,
+   "missed": 55,
+   "spurious": 41,
+   "wrong_polarity": 0
+  },
+  {
+   "model": "IndoBERT P2 + LR",
+   "aspect": "harga_nilai",
+   "support": 117,
+   "f1_pair": 0.6458333333333334,
+   "f1_aspect": 0.6458333333333334,
+   "missed": 55,
+   "spurious": 13,
+   "wrong_polarity": 0
+  },
+  {
+   "model": "IndoBERT P2 + LR",
+   "aspect": "pelayanan",
+   "support": 674,
+   "f1_pair": 0.9179834462001505,
+   "f1_aspect": 0.9390519187358917,
+   "missed": 50,
+   "spurious": 31,
+   "wrong_polarity": 14
+  },
+  {
+   "model": "IndoBERT P2 + LR",
+   "aspect": "tempat_suasana",
+   "support": 278,
+   "f1_pair": 0.8620689655172413,
+   "f1_aspect": 0.8620689655172413,
+   "missed": 53,
+   "spurious": 19,
+   "wrong_polarity": 0
+  },
+  {
+   "model": "Standard IndoBERT",
+   "aspect": "rasa_produk",
+   "support": 523,
+   "f1_pair": 0.9497630331753555,
+   "f1_aspect": 0.9497630331753555,
+   "missed": 22,
+   "spurious": 31,
+   "wrong_polarity": 0
+  },
+  {
+   "model": "Standard IndoBERT",
+   "aspect": "harga_nilai",
+   "support": 117,
+   "f1_pair": 0.8771929824561403,
+   "f1_aspect": 0.8771929824561403,
+   "missed": 17,
+   "spurious": 11,
+   "wrong_polarity": 0
+  },
+  {
+   "model": "Standard IndoBERT",
+   "aspect": "pelayanan",
+   "support": 674,
+   "f1_pair": 0.9473684210526315,
+   "f1_aspect": 0.9636767976278725,
+   "missed": 24,
+   "spurious": 25,
+   "wrong_polarity": 11
+  },
+  {
+   "model": "Standard IndoBERT",
+   "aspect": "tempat_suasana",
+   "support": 278,
+   "f1_pair": 0.9508196721311475,
+   "f1_aspect": 0.9508196721311475,
+   "missed": 17,
+   "spurious": 10,
+   "wrong_polarity": 0
+  },
+  {
+   "model": "AspectGate",
+   "aspect": "rasa_produk",
+   "support": 523,
+   "f1_pair": 0.9557021677662583,
+   "f1_aspect": 0.9557021677662583,
+   "missed": 16,
+   "spurious": 31,
+   "wrong_polarity": 0
+  },
+  {
+   "model": "AspectGate",
+   "aspect": "harga_nilai",
+   "support": 117,
+   "f1_pair": 0.8771929824561403,
+   "f1_aspect": 0.8771929824561403,
+   "missed": 17,
+   "spurious": 11,
+   "wrong_polarity": 0
+  },
+  {
+   "model": "AspectGate",
+   "aspect": "pelayanan",
+   "support": 674,
+   "f1_pair": 0.9598811292719168,
+   "f1_aspect": 0.974739970282318,
+   "missed": 18,
+   "spurious": 16,
+   "wrong_polarity": 10
+  },
+  {
+   "model": "AspectGate",
+   "aspect": "tempat_suasana",
+   "support": 278,
+   "f1_pair": 0.9443447037701975,
+   "f1_aspect": 0.9443447037701975,
+   "missed": 15,
+   "spurious": 16,
+   "wrong_polarity": 0
+  }
+ ],
+ "classes": [
+  {
+   "model": "Logistic Regression",
+   "aspect": "rasa_produk",
+   "label": "POSITIF",
+   "support": 523,
+   "predicted": 508,
+   "tp": 483,
+   "f1": 0.9369544131910766
+  },
+  {
+   "model": "Logistic Regression",
+   "aspect": "rasa_produk",
+   "label": "NEGATIF",
+   "support": 0,
+   "predicted": 0,
+   "tp": 0,
+   "f1": 0.0
+  },
+  {
+   "model": "Logistic Regression",
+   "aspect": "harga_nilai",
+   "label": "POSITIF",
+   "support": 117,
+   "predicted": 99,
+   "tp": 88,
+   "f1": 0.8148148148148148
+  },
+  {
+   "model": "Logistic Regression",
+   "aspect": "harga_nilai",
+   "label": "NEGATIF",
+   "support": 0,
+   "predicted": 0,
+   "tp": 0,
+   "f1": 0.0
+  },
+  {
+   "model": "Logistic Regression",
+   "aspect": "pelayanan",
+   "label": "POSITIF",
+   "support": 579,
+   "predicted": 569,
+   "tp": 541,
+   "f1": 0.9425087108013938
+  },
+  {
+   "model": "Logistic Regression",
+   "aspect": "pelayanan",
+   "label": "NEGATIF",
+   "support": 95,
+   "predicted": 83,
+   "tp": 74,
+   "f1": 0.8314606741573034
+  },
+  {
+   "model": "Logistic Regression",
+   "aspect": "tempat_suasana",
+   "label": "POSITIF",
+   "support": 278,
+   "predicted": 253,
+   "tp": 246,
+   "f1": 0.9265536723163842
+  },
+  {
+   "model": "Logistic Regression",
+   "aspect": "tempat_suasana",
+   "label": "NEGATIF",
+   "support": 0,
+   "predicted": 0,
+   "tp": 0,
+   "f1": 0.0
+  },
+  {
+   "model": "Linear SVM",
+   "aspect": "rasa_produk",
+   "label": "POSITIF",
+   "support": 523,
+   "predicted": 505,
+   "tp": 480,
+   "f1": 0.933852140077821
+  },
+  {
+   "model": "Linear SVM",
+   "aspect": "rasa_produk",
+   "label": "NEGATIF",
+   "support": 0,
+   "predicted": 0,
+   "tp": 0,
+   "f1": 0.0
+  },
+  {
+   "model": "Linear SVM",
+   "aspect": "harga_nilai",
+   "label": "POSITIF",
+   "support": 117,
+   "predicted": 89,
+   "tp": 83,
+   "f1": 0.8058252427184466
+  },
+  {
+   "model": "Linear SVM",
+   "aspect": "harga_nilai",
+   "label": "NEGATIF",
+   "support": 0,
+   "predicted": 0,
+   "tp": 0,
+   "f1": 0.0
+  },
+  {
+   "model": "Linear SVM",
+   "aspect": "pelayanan",
+   "label": "POSITIF",
+   "support": 579,
+   "predicted": 581,
+   "tp": 549,
+   "f1": 0.946551724137931
+  },
+  {
+   "model": "Linear SVM",
+   "aspect": "pelayanan",
+   "label": "NEGATIF",
+   "support": 95,
+   "predicted": 71,
+   "tp": 67,
+   "f1": 0.8072289156626506
+  },
+  {
+   "model": "Linear SVM",
+   "aspect": "tempat_suasana",
+   "label": "POSITIF",
+   "support": 278,
+   "predicted": 252,
+   "tp": 246,
+   "f1": 0.9283018867924528
+  },
+  {
+   "model": "Linear SVM",
+   "aspect": "tempat_suasana",
+   "label": "NEGATIF",
+   "support": 0,
+   "predicted": 0,
+   "tp": 0,
+   "f1": 0.0
+  },
+  {
+   "model": "Ridge Classifier",
+   "aspect": "rasa_produk",
+   "label": "POSITIF",
+   "support": 523,
+   "predicted": 494,
+   "tp": 465,
+   "f1": 0.9144542772861357
+  },
+  {
+   "model": "Ridge Classifier",
+   "aspect": "rasa_produk",
+   "label": "NEGATIF",
+   "support": 0,
+   "predicted": 0,
+   "tp": 0,
+   "f1": 0.0
+  },
+  {
+   "model": "Ridge Classifier",
+   "aspect": "harga_nilai",
+   "label": "POSITIF",
+   "support": 117,
+   "predicted": 97,
+   "tp": 88,
+   "f1": 0.822429906542056
+  },
+  {
+   "model": "Ridge Classifier",
+   "aspect": "harga_nilai",
+   "label": "NEGATIF",
+   "support": 0,
+   "predicted": 0,
+   "tp": 0,
+   "f1": 0.0
+  },
+  {
+   "model": "Ridge Classifier",
+   "aspect": "pelayanan",
+   "label": "POSITIF",
+   "support": 579,
+   "predicted": 562,
+   "tp": 526,
+   "f1": 0.9219982471516214
+  },
+  {
+   "model": "Ridge Classifier",
+   "aspect": "pelayanan",
+   "label": "NEGATIF",
+   "support": 95,
+   "predicted": 80,
+   "tp": 73,
+   "f1": 0.8342857142857143
+  },
+  {
+   "model": "Ridge Classifier",
+   "aspect": "tempat_suasana",
+   "label": "POSITIF",
+   "support": 278,
+   "predicted": 247,
+   "tp": 234,
+   "f1": 0.8914285714285715
+  },
+  {
+   "model": "Ridge Classifier",
+   "aspect": "tempat_suasana",
+   "label": "NEGATIF",
+   "support": 0,
+   "predicted": 0,
+   "tp": 0,
+   "f1": 0.0
+  },
+  {
+   "model": "Complement Naive Bayes",
+   "aspect": "rasa_produk",
+   "label": "POSITIF",
+   "support": 523,
+   "predicted": 558,
+   "tp": 464,
+   "f1": 0.8584643848288621
+  },
+  {
+   "model": "Complement Naive Bayes",
+   "aspect": "rasa_produk",
+   "label": "NEGATIF",
+   "support": 0,
+   "predicted": 0,
+   "tp": 0,
+   "f1": 0.0
+  },
+  {
+   "model": "Complement Naive Bayes",
+   "aspect": "harga_nilai",
+   "label": "POSITIF",
+   "support": 117,
+   "predicted": 84,
+   "tp": 44,
+   "f1": 0.43781094527363185
+  },
+  {
+   "model": "Complement Naive Bayes",
+   "aspect": "harga_nilai",
+   "label": "NEGATIF",
+   "support": 0,
+   "predicted": 0,
+   "tp": 0,
+   "f1": 0.0
+  },
+  {
+   "model": "Complement Naive Bayes",
+   "aspect": "pelayanan",
+   "label": "POSITIF",
+   "support": 579,
+   "predicted": 648,
+   "tp": 513,
+   "f1": 0.8361858190709046
+  },
+  {
+   "model": "Complement Naive Bayes",
+   "aspect": "pelayanan",
+   "label": "NEGATIF",
+   "support": 95,
+   "predicted": 98,
+   "tp": 70,
+   "f1": 0.7253886010362695
+  },
+  {
+   "model": "Complement Naive Bayes",
+   "aspect": "tempat_suasana",
+   "label": "POSITIF",
+   "support": 278,
+   "predicted": 302,
+   "tp": 237,
+   "f1": 0.8172413793103448
+  },
+  {
+   "model": "Complement Naive Bayes",
+   "aspect": "tempat_suasana",
+   "label": "NEGATIF",
+   "support": 0,
+   "predicted": 0,
+   "tp": 0,
+   "f1": 0.0
+  },
+  {
+   "model": "Extra Trees",
+   "aspect": "rasa_produk",
+   "label": "POSITIF",
+   "support": 523,
+   "predicted": 537,
+   "tp": 500,
+   "f1": 0.9433962264150944
+  },
+  {
+   "model": "Extra Trees",
+   "aspect": "rasa_produk",
+   "label": "NEGATIF",
+   "support": 0,
+   "predicted": 0,
+   "tp": 0,
+   "f1": 0.0
+  },
+  {
+   "model": "Extra Trees",
+   "aspect": "harga_nilai",
+   "label": "POSITIF",
+   "support": 117,
+   "predicted": 95,
+   "tp": 87,
+   "f1": 0.8207547169811321
+  },
+  {
+   "model": "Extra Trees",
+   "aspect": "harga_nilai",
+   "label": "NEGATIF",
+   "support": 0,
+   "predicted": 0,
+   "tp": 0,
+   "f1": 0.0
+  },
+  {
+   "model": "Extra Trees",
+   "aspect": "pelayanan",
+   "label": "POSITIF",
+   "support": 579,
+   "predicted": 583,
+   "tp": 550,
+   "f1": 0.9466437177280551
+  },
+  {
+   "model": "Extra Trees",
+   "aspect": "pelayanan",
+   "label": "NEGATIF",
+   "support": 95,
+   "predicted": 90,
+   "tp": 61,
+   "f1": 0.6594594594594595
+  },
+  {
+   "model": "Extra Trees",
+   "aspect": "tempat_suasana",
+   "label": "POSITIF",
+   "support": 278,
+   "predicted": 270,
+   "tp": 257,
+   "f1": 0.9379562043795621
+  },
+  {
+   "model": "Extra Trees",
+   "aspect": "tempat_suasana",
+   "label": "NEGATIF",
+   "support": 0,
+   "predicted": 0,
+   "tp": 0,
+   "f1": 0.0
+  },
+  {
+   "model": "mBERT + LR",
+   "aspect": "rasa_produk",
+   "label": "POSITIF",
+   "support": 523,
+   "predicted": 517,
+   "tp": 452,
+   "f1": 0.8692307692307693
+  },
+  {
+   "model": "mBERT + LR",
+   "aspect": "rasa_produk",
+   "label": "NEGATIF",
+   "support": 0,
+   "predicted": 0,
+   "tp": 0,
+   "f1": 0.0
+  },
+  {
+   "model": "mBERT + LR",
+   "aspect": "harga_nilai",
+   "label": "POSITIF",
+   "support": 117,
+   "predicted": 48,
+   "tp": 34,
+   "f1": 0.4121212121212121
+  },
+  {
+   "model": "mBERT + LR",
+   "aspect": "harga_nilai",
+   "label": "NEGATIF",
+   "support": 0,
+   "predicted": 0,
+   "tp": 0,
+   "f1": 0.0
+  },
+  {
+   "model": "mBERT + LR",
+   "aspect": "pelayanan",
+   "label": "POSITIF",
+   "support": 579,
+   "predicted": 604,
+   "tp": 533,
+   "f1": 0.9010989010989011
+  },
+  {
+   "model": "mBERT + LR",
+   "aspect": "pelayanan",
+   "label": "NEGATIF",
+   "support": 95,
+   "predicted": 70,
+   "tp": 56,
+   "f1": 0.6787878787878788
+  },
+  {
+   "model": "mBERT + LR",
+   "aspect": "tempat_suasana",
+   "label": "POSITIF",
+   "support": 278,
+   "predicted": 233,
+   "tp": 205,
+   "f1": 0.8023483365949119
+  },
+  {
+   "model": "mBERT + LR",
+   "aspect": "tempat_suasana",
+   "label": "NEGATIF",
+   "support": 0,
+   "predicted": 0,
+   "tp": 0,
+   "f1": 0.0
+  },
+  {
+   "model": "XLM-R + LR",
+   "aspect": "rasa_produk",
+   "label": "POSITIF",
+   "support": 523,
+   "predicted": 512,
+   "tp": 470,
+   "f1": 0.9082125603864735
+  },
+  {
+   "model": "XLM-R + LR",
+   "aspect": "rasa_produk",
+   "label": "NEGATIF",
+   "support": 0,
+   "predicted": 0,
+   "tp": 0,
+   "f1": 0.0
+  },
+  {
+   "model": "XLM-R + LR",
+   "aspect": "harga_nilai",
+   "label": "POSITIF",
+   "support": 117,
+   "predicted": 145,
+   "tp": 86,
+   "f1": 0.6564885496183206
+  },
+  {
+   "model": "XLM-R + LR",
+   "aspect": "harga_nilai",
+   "label": "NEGATIF",
+   "support": 0,
+   "predicted": 0,
+   "tp": 0,
+   "f1": 0.0
+  },
+  {
+   "model": "XLM-R + LR",
+   "aspect": "pelayanan",
+   "label": "POSITIF",
+   "support": 579,
+   "predicted": 558,
+   "tp": 531,
+   "f1": 0.9340369393139841
+  },
+  {
+   "model": "XLM-R + LR",
+   "aspect": "pelayanan",
+   "label": "NEGATIF",
+   "support": 95,
+   "predicted": 96,
+   "tp": 81,
+   "f1": 0.8481675392670157
+  },
+  {
+   "model": "XLM-R + LR",
+   "aspect": "tempat_suasana",
+   "label": "POSITIF",
+   "support": 278,
+   "predicted": 286,
+   "tp": 243,
+   "f1": 0.8617021276595744
+  },
+  {
+   "model": "XLM-R + LR",
+   "aspect": "tempat_suasana",
+   "label": "NEGATIF",
+   "support": 0,
+   "predicted": 0,
+   "tp": 0,
+   "f1": 0.0
+  },
+  {
+   "model": "IndoBERTweet + LR",
+   "aspect": "rasa_produk",
+   "label": "POSITIF",
+   "support": 523,
+   "predicted": 516,
+   "tp": 462,
+   "f1": 0.8893166506256015
+  },
+  {
+   "model": "IndoBERTweet + LR",
+   "aspect": "rasa_produk",
+   "label": "NEGATIF",
+   "support": 0,
+   "predicted": 0,
+   "tp": 0,
+   "f1": 0.0
+  },
+  {
+   "model": "IndoBERTweet + LR",
+   "aspect": "harga_nilai",
+   "label": "POSITIF",
+   "support": 117,
+   "predicted": 144,
+   "tp": 92,
+   "f1": 0.7049808429118773
+  },
+  {
+   "model": "IndoBERTweet + LR",
+   "aspect": "harga_nilai",
+   "label": "NEGATIF",
+   "support": 0,
+   "predicted": 0,
+   "tp": 0,
+   "f1": 0.0
+  },
+  {
+   "model": "IndoBERTweet + LR",
+   "aspect": "pelayanan",
+   "label": "POSITIF",
+   "support": 579,
+   "predicted": 565,
+   "tp": 527,
+   "f1": 0.9213286713286714
+  },
+  {
+   "model": "IndoBERTweet + LR",
+   "aspect": "pelayanan",
+   "label": "NEGATIF",
+   "support": 95,
+   "predicted": 96,
+   "tp": 82,
+   "f1": 0.8586387434554974
+  },
+  {
+   "model": "IndoBERTweet + LR",
+   "aspect": "tempat_suasana",
+   "label": "POSITIF",
+   "support": 278,
+   "predicted": 283,
+   "tp": 238,
+   "f1": 0.8484848484848485
+  },
+  {
+   "model": "IndoBERTweet + LR",
+   "aspect": "tempat_suasana",
+   "label": "NEGATIF",
+   "support": 0,
+   "predicted": 0,
+   "tp": 0,
+   "f1": 0.0
+  },
+  {
+   "model": "IndoBERT P2 + LR",
+   "aspect": "rasa_produk",
+   "label": "POSITIF",
+   "support": 523,
+   "predicted": 509,
+   "tp": 468,
+   "f1": 0.9069767441860465
+  },
+  {
+   "model": "IndoBERT P2 + LR",
+   "aspect": "rasa_produk",
+   "label": "NEGATIF",
+   "support": 0,
+   "predicted": 0,
+   "tp": 0,
+   "f1": 0.0
+  },
+  {
+   "model": "IndoBERT P2 + LR",
+   "aspect": "harga_nilai",
+   "label": "POSITIF",
+   "support": 117,
+   "predicted": 75,
+   "tp": 62,
+   "f1": 0.6458333333333334
+  },
+  {
+   "model": "IndoBERT P2 + LR",
+   "aspect": "harga_nilai",
+   "label": "NEGATIF",
+   "support": 0,
+   "predicted": 0,
+   "tp": 0,
+   "f1": 0.0
+  },
+  {
+   "model": "IndoBERT P2 + LR",
+   "aspect": "pelayanan",
+   "label": "POSITIF",
+   "support": 579,
+   "predicted": 562,
+   "tp": 528,
+   "f1": 0.9255039439088519
+  },
+  {
+   "model": "IndoBERT P2 + LR",
+   "aspect": "pelayanan",
+   "label": "NEGATIF",
+   "support": 95,
+   "predicted": 93,
+   "tp": 82,
+   "f1": 0.8723404255319149
+  },
+  {
+   "model": "IndoBERT P2 + LR",
+   "aspect": "tempat_suasana",
+   "label": "POSITIF",
+   "support": 278,
+   "predicted": 244,
+   "tp": 225,
+   "f1": 0.8620689655172413
+  },
+  {
+   "model": "IndoBERT P2 + LR",
+   "aspect": "tempat_suasana",
+   "label": "NEGATIF",
+   "support": 0,
+   "predicted": 0,
+   "tp": 0,
+   "f1": 0.0
+  },
+  {
+   "model": "Standard IndoBERT",
+   "aspect": "rasa_produk",
+   "label": "POSITIF",
+   "support": 523,
+   "predicted": 532,
+   "tp": 501,
+   "f1": 0.9497630331753555
+  },
+  {
+   "model": "Standard IndoBERT",
+   "aspect": "rasa_produk",
+   "label": "NEGATIF",
+   "support": 0,
+   "predicted": 0,
+   "tp": 0,
+   "f1": 0.0
+  },
+  {
+   "model": "Standard IndoBERT",
+   "aspect": "harga_nilai",
+   "label": "POSITIF",
+   "support": 117,
+   "predicted": 111,
+   "tp": 100,
+   "f1": 0.8771929824561403
+  },
+  {
+   "model": "Standard IndoBERT",
+   "aspect": "harga_nilai",
+   "label": "NEGATIF",
+   "support": 0,
+   "predicted": 0,
+   "tp": 0,
+   "f1": 0.0
+  },
+  {
+   "model": "Standard IndoBERT",
+   "aspect": "pelayanan",
+   "label": "POSITIF",
+   "support": 579,
+   "predicted": 576,
+   "tp": 554,
+   "f1": 0.9593073593073593
+  },
+  {
+   "model": "Standard IndoBERT",
+   "aspect": "pelayanan",
+   "label": "NEGATIF",
+   "support": 95,
+   "predicted": 99,
+   "tp": 85,
+   "f1": 0.8762886597938144
+  },
+  {
+   "model": "Standard IndoBERT",
+   "aspect": "tempat_suasana",
+   "label": "POSITIF",
+   "support": 278,
+   "predicted": 271,
+   "tp": 261,
+   "f1": 0.9508196721311475
+  },
+  {
+   "model": "Standard IndoBERT",
+   "aspect": "tempat_suasana",
+   "label": "NEGATIF",
+   "support": 0,
+   "predicted": 0,
+   "tp": 0,
+   "f1": 0.0
+  },
+  {
+   "model": "AspectGate",
+   "aspect": "rasa_produk",
+   "label": "POSITIF",
+   "support": 523,
+   "predicted": 538,
+   "tp": 507,
+   "f1": 0.9557021677662583
+  },
+  {
+   "model": "AspectGate",
+   "aspect": "rasa_produk",
+   "label": "NEGATIF",
+   "support": 0,
+   "predicted": 0,
+   "tp": 0,
+   "f1": 0.0
+  },
+  {
+   "model": "AspectGate",
+   "aspect": "harga_nilai",
+   "label": "POSITIF",
+   "support": 117,
+   "predicted": 111,
+   "tp": 100,
+   "f1": 0.8771929824561403
+  },
+  {
+   "model": "AspectGate",
+   "aspect": "harga_nilai",
+   "label": "NEGATIF",
+   "support": 0,
+   "predicted": 0,
+   "tp": 0,
+   "f1": 0.0
+  },
+  {
+   "model": "AspectGate",
+   "aspect": "pelayanan",
+   "label": "POSITIF",
+   "support": 579,
+   "predicted": 578,
+   "tp": 560,
+   "f1": 0.9680207433016422
+  },
+  {
+   "model": "AspectGate",
+   "aspect": "pelayanan",
+   "label": "NEGATIF",
+   "support": 95,
+   "predicted": 94,
+   "tp": 86,
+   "f1": 0.91005291005291
+  },
+  {
+   "model": "AspectGate",
+   "aspect": "tempat_suasana",
+   "label": "POSITIF",
+   "support": 278,
+   "predicted": 279,
+   "tp": 263,
+   "f1": 0.9443447037701975
+  },
+  {
+   "model": "AspectGate",
+   "aspect": "tempat_suasana",
+   "label": "NEGATIF",
+   "support": 0,
+   "predicted": 0,
+   "tp": 0,
+   "f1": 0.0
+  }
+ ],
+ "imbalance": [
+  {
+   "model": "Logistic Regression",
+   "none": 0.9004684451168042,
+   "weight": 0.9226123559387548,
+   "ros": 0.9220055293678736,
+   "smote": 0.9149011405511258,
+   "adjust": null
+  },
+  {
+   "model": "Linear SVM",
+   "none": 0.9153261948604172,
+   "weight": 0.9223246958468084,
+   "ros": 0.919283244961852,
+   "smote": 0.910649336937259,
+   "adjust": null
+  },
+  {
+   "model": "Ridge Classifier",
+   "none": 0.8884212540953073,
+   "weight": 0.9022518755338071,
+   "ros": 0.8992747616812092,
+   "smote": 0.8904329384866749,
+   "adjust": null
+  },
+  {
+   "model": "Complement Naive Bayes",
+   "none": 0.8092624355668502,
+   "weight": 0.7735352575049695,
+   "ros": 0.7839918421196701,
+   "smote": 0.7808561842070331,
+   "adjust": null
+  },
+  {
+   "model": "Extra Trees",
+   "none": 0.9061970590887848,
+   "weight": 0.9095029544100964,
+   "ros": 0.9118747182016492,
+   "smote": 0.918985063369836,
+   "adjust": null
+  },
+  {
+   "model": "mBERT + LR",
+   "none": 0.835448445558,
+   "weight": 0.8178509535474167,
+   "ros": 0.8229765669061129,
+   "smote": 0.8218194756946742,
+   "adjust": null
+  },
+  {
+   "model": "XLM-R + LR",
+   "none": 0.8827521100802238,
+   "weight": 0.8849133114947076,
+   "ros": 0.884948780426782,
+   "smote": 0.8832573370683896,
+   "adjust": null
+  },
+  {
+   "model": "IndoBERTweet + LR",
+   "none": 0.8710420846668739,
+   "weight": 0.8748281198334906,
+   "ros": 0.8765073278308343,
+   "smote": 0.8767066596023619,
+   "adjust": null
+  },
+  {
+   "model": "IndoBERT P2 + LR",
+   "none": 0.8878083446519061,
+   "weight": 0.8817477176476307,
+   "ros": 0.8850371324584149,
+   "smote": 0.8848223817143526,
+   "adjust": null
+  },
+  {
+   "model": "Standard IndoBERT",
+   "none": 0.942912484566709,
+   "weight": 0.9433321193250326,
+   "ros": 0.9403883738324852,
+   "smote": null,
+   "adjust": 0.943803427745556
+  },
+  {
+   "model": "AspectGate",
+   "none": 0.9476631742511672,
+   "weight": 0.9459218664918654,
+   "ros": 0.9498774873731334,
+   "smote": null,
+   "adjust": 0.9464237884719432
+  }
+ ],
+ "annotator_error": [
+  {
+   "group": "Sepakat penuh (3/3 sama)",
+   "reviews": 376,
+   "error_reviews": 17,
+   "error_pct": 4.521276595744681
+  },
+  {
+   "group": "Beda pendapat (ada 2/3 sama)",
+   "reviews": 755,
+   "error_reviews": 119,
+   "error_pct": 15.761589403973511
+  }
+ ],
+ "winner_errors": {
+  "missed": 66,
+  "spurious": 74,
+  "wrong_polarity": 10
+ }
+}

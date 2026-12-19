@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#e1efc3">
+<meta name="description" content="Uji sentimen empat aspek utama dalam ulasan teh susu Indonesia dan bandingkan 11 model berdasarkan F1-Score, metode ketimpangan data, dan efisiensi komputasi.">
+<title>Sela — Sentimen ulasan teh susu</title>
+<link rel="icon" href="/sela.svg">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fraunces-latin-wght-normal.woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+<style>
+#setting,#metric,#focus{font-style:italic}
+#review{font-style:normal}
+#setting{display:block;font-size:clamp(14px,1.45vw,17px);color:var(--ink,#123e30);font-weight:700;margin-top:5px;line-height:1.22}
+#insight i,#tiles i,th i,td i,h3 i,p i,.key i{font-style:italic}
+#tiles span{line-height:1.25}
+#focus,#filter{max-width:100%}
+.controls label{min-width:0}
+.matrix2{display:grid;grid-template-columns:minmax(115px,1.3fr) repeat(2,1fr);gap:7px;min-height:86%;font-size:14px;align-items:stretch}
+.matrix2 button{border-radius:6px;outline-offset:-2px;font-size:inherit;min-height:54px}
+.matrix2 button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #af5428;outline:1px solid #af5428}
+.matrix2 span{display:grid;align-items:center}
+.matrix2 .col{text-align:center;color:var(--hint);font-size:13px}
+@media(max-width:500px){#setting{font-size:13px}.engine{max-width:46%}}
+</style>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="cycle" viewBox="0 0 24 24"><path d="M20 10a8 8 0 0 0-14-3l-2 3m0-6v6h6M4 14a8 8 0 0 0 14 3l2-3m0 6v-6h-6"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+<symbol id="turn" viewBox="0 0 24 24"><path d="M15 10l-3-3 3-3M12 7c5 0 10 2 10 5s-5 5-10 5S2 15 2 12c0-2 2-3 5-4"/></symbol>
+<symbol id="leaf" viewBox="0 0 100 70"><path fill="currentColor" d="M2 65C10 14 42-5 99 3 81 49 53 70 8 66 31 50 45 37 76 18 43 32 17 52 2 65Z"/></symbol>
+</defs></svg>
+<header id="uji">
+ <div class="bound top">
+ <a class="brand" href="#uji"><img src="/sela.svg" alt="">Sela</a>
+ <nav aria-label="Menu utama"><a href="#uji" class="active">Uji ulasan</a><a href="#analisis" data-open="performance">Bandingkan model</a><a href="#analisis" data-open="imbalance">Ketimpangan data</a><a href="#analisis" data-open="errors">Analisis kesalahan</a><a href="#analisis" data-open="cost">Biaya</a></nav>
+ <button class="method" id="openInfo">Cara membaca <span>?</span></button>
+ </div>
+</header>
+<main>
+<section class="welcome">
+<div class="bound stage">
+ <div class="heading">
+  <h1>Baca rasa di<br>balik <em>ulasan.</em></h1>
+  <p>Dari rasa teh sampai pelayanan, kenali sentimen pelanggan pada empat aspek utama dalam satu ulasan.</p>
+ </div>
+ <div class="product" aria-label="Ilustrasi teh susu">
+  <div class="sun"></div>
+  <svg class="garnish" viewBox="0 0 540 500" aria-hidden="true">
+   <path d="M80 293C-77 462 602 274 464 177" fill="none" stroke="#fffdf7" stroke-width="2.8" stroke-linecap="round"/>
+   <g color="#427847"><use href="#leaf" x="382" y="88" width="85" height="60" transform="rotate(6 382 88)"/><use href="#leaf" x="391" y="140" width="53" height="37" transform="rotate(49 391 140)"/></g>
+   <g color="#2f6841"><use href="#leaf" x="63" y="381" width="87" height="61" transform="rotate(80 106 411)"/></g>
+   <path d="M110 142q-15-17-30-20m37-2-7-28m-12 65-27 2M418 374l21 12m-14-33 24 1m-47 31 9 22" stroke="#123e30" stroke-width="5" stroke-linecap="round" fill="none"/>
+  </svg>
+  <div class="cup">
+   <img class="poster" src="/assets/sela.png" alt="Gelas teh susu Sela dengan es dan mutiara tapioka" fetchpriority="high">
+   <button class="stir" type="button" title="Aduk boba di dasar gelas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2-1 2 3-1 3-5 0-5-8 1-8 8 0 9 13-1 13A9 9 0 0 1 5 4M16 3q5 1 6 6"/></svg>Aduk boba</button>
+   <button class="rotate" title="Putar gelas atau gunakan tombol panah kanan dan kiri"><svg><use href="#turn"/></svg>Putar 360°</button>
+  </div>
+ </div>
+ <div class="tester">
+  <form id="form">
+   <div class="box">
+    <div class="row"><label for="review">Ulasan pelanggan</label>
+    <button id="example" type="button"><svg><use href="#cycle"/></svg>Contoh lain</button></div>
+    <textarea id="review" rows="3" maxlength="3000" required placeholder="Ceritakan pengalamanmu di kedai teh susu…">Teh susu enak, harganya murah tapi kasirnya kurang ramah dan antreannya lama.</textarea>
+   </div>
+   <div class="actions">
+    <div class="engine">Model lokal<strong id="setting">IndoBERT P2 + AspectGate</strong></div>
+    <button class="go" id="go">Analisis ulasan<svg><use href="#arrow"/></svg></button>
+   </div>
+   <small id="localNote"><svg><use href="#lock"/></svg>Ulasan diproses di perangkat ini dan tidak disimpan.</small>
+  </form>
+  <div role="status" id="answer" aria-live="polite"></div>
+ </div>
+</div>
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 17C395 100 885-37 1440 21V61H0Z" fill="#fffdf7"/></svg>
+</section>
+<section id="analisis" class="bound board">
+ <div class="headrow">
+  <div><h2>Bandingkan 11 model</h2><p id="cohort">Memuat hasil validasi silang…</p></div>
+  <button class="outline" id="export" disabled><svg><use href="#download"/></svg>Unduh CSV</button>
+ </div>
+ <div id="workspace" hidden>
+ <div class="tabs" aria-label="Tampilan analitik">
+  <button data-view="performance">Kinerja</button>
+  <button data-view="imbalance">Ketimpangan data</button>
+  <button data-view="sentiment">Peta sentimen</button>
+  <button data-view="errors">Analisis kesalahan</button>
+  <button data-view="cost">Biaya komputasi</button>
+ </div>
+ <div class="controls">
+  <label id="focusLabel">Metode pada grafik<select id="focus"></select></label>
+  <label id="metricLabel">Ukuran<select id="metric"></select></label>
+  <label id="filterLabel"><span id="filterName">Aspek</span><select id="filter"></select></label>
+  <button id="reset"><svg><use href="#cycle"/></svg>Atur ulang</button>
+ </div>
+ <div id="tiles" aria-live="polite"></div>
+ <div class="panels">
+  <article><h3 id="titleA"></h3><p id="noteA"></p><div id="vizA" class="viz"></div><div id="legendA" class="key"></div></article>
+  <article><h3 id="titleB"></h3><p id="noteB"></p><div id="vizB" class="viz"></div><div id="legendB" class="key"></div><div id="insight"></div></article>
+ </div>
+ <div class="headrow tablehead"><h3 id="tabletitle"></h3><span id="range"></span></div>
+ <div class="tablewrap" tabindex="0" aria-label="Tabel data dapat digeser"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+ <details><summary>Bagaimana angka ini dihitung?</summary><p id="explain"></p></details>
+ </div>
+</section>
+</main>
+<footer><div class="bound row"><a class="brand" href="#uji"><img src="/sela.svg" alt="">Sela</a><span id="source"></span><a href="#uji">Kembali ke atas ↑</a></div></footer>
+<dialog id="info">
+ <form method="dialog"><button aria-label="Tutup panduan">×</button></form>
+ <h2>Cara membaca</h2>
+ <h3>Satu ulasan, empat aspek inti</h3><p>Setiap aspek utama (rasa dan produk, harga dan nilai, pelayanan, serta tempat dan suasana) dinilai sebagai positif, negatif, atau tidak disebut berdasarkan aturan <i>majority vote</i> minimal dua dari tiga anotator.</p>
+ <h3>Satu ukuran kinerja utama</h3><p>Seluruh 11 model dievaluasi dengan satu ukuran <i>F1-Score</i> rata-rata lima <i>fold</i> agar perbandingan mudah dipahami. Kelas tidak disebut disertakan saat pelatihan, tetapi tidak dihitung sebagai <i>true positive</i> pada evaluasi.</p>
+ <h3>Pengolahan ulasan lokal</h3><p>Ulasan baru diproses di komputer ini dengan model pemenang <i>IndoBERT P2 + AspectGate</i> (<i>Random Oversampling</i>, <i>F1-Score</i> 0,9499) yang dilatih ulang pada seluruh 1.131 ulasan bersih. Teks masukan tidak disimpan.</p>
+</dialog>
+</body></html>
