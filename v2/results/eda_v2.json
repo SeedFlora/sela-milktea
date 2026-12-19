@@ -1,0 +1,50 @@
+{
+ "n": 1131,
+ "word_mean": 16.98,
+ "word_std": 21.09,
+ "word_med": 10,
+ "word_min": 1,
+ "word_q1": 5,
+ "word_q3": 20,
+ "word_max": 179,
+ "char_mean": 104.27,
+ "char_std": 126.32,
+ "char_med": 64,
+ "char_min": 1,
+ "char_max": 1100,
+ "labels_per_review": {
+  "0": 118,
+  "1": 566,
+  "2": 329,
+  "3": 104,
+  "4": 14
+ },
+ "fold_sizes": {
+  "1": 227,
+  "2": 226,
+  "3": 226,
+  "4": 226,
+  "5": 226
+ },
+ "fold_labels": {
+  "1": 321,
+  "2": 308,
+  "3": 321,
+  "4": 323,
+  "5": 319
+ },
+ "fold_neg_service": {
+  "1": 19,
+  "2": 19,
+  "3": 19,
+  "4": 19,
+  "5": 19
+ },
+ "split_0": 376,
+ "split_1": 352,
+ "split_2plus": 403,
+ "total_pos": 1497,
+ "total_neg": 95,
+ "total_td": 2932,
+ "total_mentioned": 1592
+}

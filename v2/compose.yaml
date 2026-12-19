@@ -1,0 +1,36 @@
+services:
+  sela-v2-cpu:
+    build:
+      context: .
+      target: cpu
+    environment:
+      SELA_CSV: /data/data_anotasi_gabungan.csv
+      SELA_RESULTS: /app/results
+      SELA_MODELS_CACHE: /app/hf_models
+    volumes:
+      - ./data:/data:ro
+      - ./results:/app/results
+      - ./hf_models:/app/hf_models
+    command: ["python", "code/run_classic.py"]
+
+  sela-v2-gpu:
+    profiles: [gpu]
+    build:
+      context: .
+      target: gpu
+    environment:
+      SELA_CSV: /data/data_anotasi_gabungan.csv
+      SELA_RESULTS: /app/results
+      SELA_MODELS_CACHE: /app/hf_models
+    volumes:
+      - ./data:/data:ro
+      - ./results:/app/results
+      - ./hf_models:/app/hf_models
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    command: ["python", "code/run_ft.py"]

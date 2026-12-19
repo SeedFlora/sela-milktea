@@ -1,0 +1,34 @@
+{
+ "total": 2000,
+ "in_scope": 1940,
+ "suara_lengkap_tanpa_netral": 1169,
+ "setelah_duplikat": 1167,
+ "label_minoritas_dibuang": {
+  "harga_nilai:NEGATIF": 8,
+  "tempat_suasana:NEGATIF": 10,
+  "rasa_produk:NEGATIF": 18
+ },
+ "akhir": 1131,
+ "label": {
+  "rasa_produk": {
+   "TIDAK_DISEBUT": 608,
+   "POSITIF": 523,
+   "NEGATIF": 0
+  },
+  "harga_nilai": {
+   "TIDAK_DISEBUT": 1014,
+   "POSITIF": 117,
+   "NEGATIF": 0
+  },
+  "pelayanan": {
+   "TIDAK_DISEBUT": 457,
+   "POSITIF": 579,
+   "NEGATIF": 95
+  },
+  "tempat_suasana": {
+   "TIDAK_DISEBUT": 853,
+   "POSITIF": 278,
+   "NEGATIF": 0
+  }
+ }
+}

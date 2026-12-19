@@ -1,0 +1,60 @@
+{
+ "winner": "M11 IndoBERT P2 + AspectGate",
+ "variant": "ros",
+ "f1": 0.9498774873731334,
+ "tabs": [
+  [
+   "Semua anotator sepakat penuh (3 suara sama) pada keempat aspek",
+   376,
+   17,
+   0.04521276595744681
+  ],
+  [
+   "Ada aspek dengan hanya 2 dari 3 suara sama",
+   755,
+   119,
+   0.1576158940397351
+  ]
+ ],
+ "asp": [
+  [
+   "rasa_produk",
+   523,
+   16,
+   31,
+   0
+  ],
+  [
+   "harga_nilai",
+   117,
+   17,
+   11,
+   0
+  ],
+  [
+   "pelayanan",
+   674,
+   18,
+   16,
+   10
+  ],
+  [
+   "tempat_suasana",
+   278,
+   15,
+   16,
+   0
+  ]
+ ],
+ "miss": 66,
+ "false": 74,
+ "wrong": 10,
+ "labels": 1592,
+ "avg": {
+  "adjust": 0.9451136081087496,
+  "none": 0.8897547302275495,
+  "ros": 0.8905605241054562,
+  "smote": 0.8758256130701897,
+  "weight": 0.8889837479613255
+ }
+}

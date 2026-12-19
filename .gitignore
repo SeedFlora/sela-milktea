@@ -82,6 +82,19 @@ node_modules/
 .vercel/
 !/scripts/prepare_visuals.py
 
+!/v2/
+!/v2/README.md
+!/v2/Dockerfile
+!/v2/compose.yaml
+!/v2/requirements.txt
+!/v2/code/
+!/v2/code/*.py
+!/v2/results/
+!/v2/results/*.json
+!/v2/results/model_terbaik.csv
+!/v2/results/ringkasan_model_variant.csv
+!/v2/results/runs_classic.csv
+!/v2/results/runs_ft.csv
 # Generated files stay local
 *.glb
 *.png
