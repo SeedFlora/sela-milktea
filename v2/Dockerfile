@@ -22,6 +22,8 @@ RUN python -m pip install --only-binary=:all: -r requirements.txt
 
 COPY code/ ./code/
 COPY results/ ./results/
+COPY dashboard/ ./dashboard/
+EXPOSE 8897
 
 FROM base AS gpu
 RUN python -m pip install --index-url https://download.pytorch.org/whl/cu128 torch==2.11.0+cu128 \

@@ -1,5 +1,21 @@
 services:
+  sela-v2-web:
+    build:
+      context: .
+      target: cpu
+    ports:
+      - "8897:8897"
+    environment:
+      SELA_CSV: /data/data_anotasi_gabungan.csv
+      SELA_RESULTS: /app/results
+      SELA_MODELS_CACHE: /app/hf_models
+    volumes:
+      - ./results:/app/results
+      - ./hf_models:/app/hf_models
+    command: ["python", "dashboard/server_v2.py", "--host", "0.0.0.0", "--port", "8897"]
+
   sela-v2-cpu:
+    profiles: [train-cpu]
     build:
       context: .
       target: cpu
