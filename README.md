@@ -1,6 +1,42 @@
-# Sentimen multilabel pada ulasan teh susu
+# Sentimen Multilabel pada Ulasan Teh Susu Indonesia (Sela)
 
-Repositori ini menyediakan eksperimen validasi silang, ringkasan agregat, pengujian, dan dasbor lokal. Satu teks menghasilkan enam keadaan. Setiap aspek yang hadir memiliki satu polaritas. Pasangan aspek dan polaritas membentuk 24 indikator yang saling eksklusif di dalam setiap aspek.
+Repositori ini menyediakan kode eksperimen validasi silang 11 model klasifikasi, evaluasi penanganan ketimpangan data, analisis kesalahan berdasarkan kesepakatan anotator, konfigurasi Docker, serta **Dashboard Web Interaktif Sela**.
+
+---
+
+## Pembaruan Utama (`v2/`): 1.131 Ulasan Bersih, 4 Aspek Inti & Dashboard Web Sela v2
+
+Direktori **[`v2/`](v2/README.md)** memuat alur eksperimen terbaru yang telah disederhanakan beserta **Dashboard Web Sela v2** ([`v2/dashboard/`](v2/dashboard/)):
+
+- **Penyaringan *Majority Vote* Sederhana ($\ge 2$ dari 3 anotator):** dari 2.000 ulasan awal, disaring ulasan relevan tanpa sentimen netral/campuran/tanpa mayoritas, tanpa duplikat, tanpa aspek jarang (*akses* dan *kemasan*), serta tanpa pasangan aspek–sentimen minoritas `< 20` ulasan hingga diperoleh **1.131 ulasan bersih** pada 4 aspek utama (`rasa_produk`, `harga_nilai`, `pelayanan`, `tempat_suasana`) dengan **1.592 label aktif** (`1.497` positif, `95` negatif) dan **2.932 tidak disebut**.
+- **Perlakuan Kelas `TIDAK_DISEBUT`:** disertakan saat pelatihan (*training*) agar model belajar mengenali aspek yang tidak dibahas, namun dikecualikan dari *true positive* pada evaluasi satu metrik utama `F1-Score`.
+- **11 Model & 5 Strategi Ketimpangan Data (5-Fold Multilabel Stratified CV):** membandingkan *Tanpa penanganan*, *Class Weighting*, *Random Oversampling*, *SMOTE* (model berbasis fitur), dan Koreksi *logit* (model *fine-tuning*).
+- **Pemenang Utama:** ***IndoBERT P2 + AspectGate* + *Random Oversampling*** meraih **F1-Score = 0,9499** (simpangan baku `0,0039`, unggul di 4 dari 5 *fold*), diikuti *Standard IndoBERT* (`0,9438`, Koreksi *logit*), *TF-IDF + Logistic Regression* (`0,9226`, *Class Weighting*), dan *TF-IDF + Linear SVM* (`0,9223`, `0,20 s` latih, `0,128 ms`/ulasan di CPU).
+- **Analisis Kesalahan & Suara Anotator:** tercatat `66` label terlewat, `74` salah deteksi, dan `10` salah polaritas (pada *pelayanan*). Ulasan dengan kesepakatan bulat `3/3` anotator (`n = 376`) hanya memiliki tingkat kesalahan **4,5%**, sedangkan ulasan dengan suara terbelah `2/3` (`n = 755`) mencapai **15,8%** (3,5 kali lebih tinggi).
+
+### Menjalankan Dashboard Web Sela v2 (`http://127.0.0.1:8897/`)
+
+Dashboard Web **Sela v2** menyediakan:
+1. **Uji Ulasan Lokal (`POST /predict`)** — prediksi langsung 4 aspek utama menggunakan model pemenang *IndoBERT P2 + AspectGate* di perangkat lokal tanpa menyimpan teks masukan.
+2. **Lima Tab Analitik Interaktif** — **Kinerja** (peringkat 11 model & grafik 5 *fold*), **Ketimpangan data** (perbandingan 5 strategi penyeimbangan), **Peta sentimen** (matriks 4 aspek), **Analisis kesalahan** (rincian error per aspek & perbandingan `3/3` sepakat vs. `2/3` beda pendapat), dan **Biaya komputasi** (waktu latih & inferensi vs. *F1-Score*), lengkap dengan fitur **Unduh CSV**.
+
+**Menjalankan dengan Docker Compose:**
+```bash
+docker compose -f v2/compose.yaml up --build sela-v2-web
+```
+
+**Menjalankan langsung dengan Python lokal:**
+```powershell
+python v2/dashboard/prepare_assets.py
+python v2/dashboard/server_v2.py --host 127.0.0.1 --port 8897
+```
+> Untuk mengaktifkan prediksi ulasan baru secara lokal (`/predict`), jalankan `python v2/code/refit_and_export_dashboard.py` terlebih dahulu dengan berkas CSV anotasi berizin dan *cache* lokal `indobert-base-p2`. Tanpa bobot lokal, kelima tab visualisasi perbandingan 11 model tetap berjalan penuh dari [`v2/dashboard/site/aggregate_v2.json`](v2/dashboard/site/aggregate_v2.json). Panduan lengkap tersedia di **[`v2/README.md`](v2/README.md)**.
+
+---
+
+## Dokumentasi Versi Awal (6 Aspek, 1.726 Ulasan)
+
+Repositori ini juga menyimpan eksperimen enam keadaan awal, ringkasan agregat, pengujian, dan dasbor daring. Satu teks menghasilkan enam keadaan. Setiap aspek yang hadir memiliki satu polaritas. Pasangan aspek dan polaritas membentuk 24 indikator yang saling eksklusif di dalam setiap aspek.
 
 [Buka dasbor Sela](https://sela-aspectgate.vercel.app/) · [Hasil 11 model](results/summary.csv) · [Eksperimen lanjutan](results/extensions.csv) · [Hasil menurut frekuensi label](results/support_groups.csv)
 

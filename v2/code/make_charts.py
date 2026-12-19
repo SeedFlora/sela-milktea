@@ -1,3 +1,4 @@
+import os
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -7,7 +8,7 @@ from matplotlib.ticker import FuncFormatter
 from pathlib import Path
 from common import prepare, ASP, NAMES, ROOT, RES
 
-PIC = ROOT / 'naskah' / 'pic'
+PIC = Path(os.environ.get('SELA_CHARTS', str(RES / 'charts')))
 PIC.mkdir(parents=True, exist_ok=True)
 
 plt.rcParams.update({

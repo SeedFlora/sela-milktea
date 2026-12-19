@@ -34,10 +34,13 @@ def load_engine():
         return _ENGINE
     import torch
     from transformers import AutoTokenizer, AutoModel
-    from common import clean, ASP, LAB
+    from common import clean, ASP, LAB, RES
     from run_ft import AspectGate, encode, PATH
+    ckpt_file = RES / 'checkpoint_v2' / 'aspectgate_v2.pt'
+    if not ckpt_file.is_file():
+        raise FileNotFoundError(str(ckpt_file))
     dev = 'cuda' if torch.cuda.is_available() else 'cpu'
-    ckpt = torch.load(ROOT / 'results' / 'checkpoint_v2' / 'aspectgate_v2.pt', map_location=dev, weights_only=True)
+    ckpt = torch.load(ckpt_file, map_location=dev, weights_only=True)
     tok = AutoTokenizer.from_pretrained(PATH, local_files_only=True)
     enc = AutoModel.from_pretrained(PATH, local_files_only=True).to(dev)
     head = AspectGate(ckpt['hidden_size']).to(dev)
@@ -92,9 +95,16 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError
         except Exception:
             return self.respond({'error': 'Masukkan satu ulasan sepanjang 1–3.000 karakter.'}, 400)
-        with LOCK:
-            fn = load_engine()
-            preds = fn(text)
+        try:
+            with LOCK:
+                fn = load_engine()
+                preds = fn(text)
+        except FileNotFoundError:
+            return self.respond({
+                'error': 'Bobot lokal AspectGate belum disiapkan. Jalankan python v2/code/refit_and_export_dashboard.py terlebih dahulu. Grafik perbandingan 11 model tetap dapat digunakan.'
+            }, 503)
+        except Exception as exc:
+            return self.respond({'error': f'Gagal menjalankan inferensi lokal ({type(exc).__name__}).'}, 503)
         self.respond({'model': 'IndoBERT P2 + AspectGate', 'predictions': preds})
 
 

@@ -1,3 +1,10 @@
+FROM node:22-bookworm-slim AS web_builder
+WORKDIR /build
+COPY client/ ./client/
+RUN mkdir -p ./site/assets \
+    && npm ci --prefix client \
+    && npm run build --prefix client
+
 FROM python:3.12-slim-bookworm AS base
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -17,12 +24,15 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/* \
     && mkdir -p /data /app/results /app/hf_models /app/hf_cache
 
-COPY requirements.txt ./
+COPY v2/requirements.txt ./
 RUN python -m pip install --only-binary=:all: -r requirements.txt
 
-COPY code/ ./code/
-COPY results/ ./results/
-COPY dashboard/ ./dashboard/
+COPY v2/code/ ./code/
+COPY v2/results/ ./results/
+COPY v2/dashboard/ ./dashboard/
+COPY --from=web_builder /build/site/assets/chart.js ./dashboard/site/assets/chart.js
+COPY --from=web_builder /build/site/assets/scene.js ./dashboard/site/assets/scene.js
+RUN python dashboard/prepare_assets.py
 EXPOSE 8897
 
 FROM base AS gpu
@@ -33,4 +43,4 @@ FROM base AS cpu
 RUN python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.11.0+cpu \
     && python -m pip install transformers safetensors
 
-CMD ["python", "code/analyze.py"]
+CMD ["python", "dashboard/server_v2.py", "--host", "0.0.0.0", "--port", "8897"]

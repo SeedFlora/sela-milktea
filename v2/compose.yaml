@@ -1,10 +1,11 @@
 services:
   sela-v2-web:
     build:
-      context: .
+      context: ..
+      dockerfile: v2/Dockerfile
       target: cpu
     ports:
-      - "8897:8897"
+      - "127.0.0.1:8897:8897"
     environment:
       SELA_CSV: /data/data_anotasi_gabungan.csv
       SELA_RESULTS: /app/results
@@ -17,7 +18,8 @@ services:
   sela-v2-cpu:
     profiles: [train-cpu]
     build:
-      context: .
+      context: ..
+      dockerfile: v2/Dockerfile
       target: cpu
     environment:
       SELA_CSV: /data/data_anotasi_gabungan.csv
@@ -32,7 +34,8 @@ services:
   sela-v2-gpu:
     profiles: [gpu]
     build:
-      context: .
+      context: ..
+      dockerfile: v2/Dockerfile
       target: gpu
     environment:
       SELA_CSV: /data/data_anotasi_gabungan.csv

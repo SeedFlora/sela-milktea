@@ -1,0 +1,13 @@
+**
+!client/package.json
+!client/package-lock.json
+!client/build.cjs
+!client/chart.js
+!client/scene.js
+!v2/requirements.txt
+!v2/code/*.py
+!v2/results/*.json
+!v2/results/*.csv
+!v2/dashboard/server_v2.py
+!v2/dashboard/prepare_assets.py
+!v2/dashboard/site/**

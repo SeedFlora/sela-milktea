@@ -1,5 +1,26 @@
 # Menjalankan Sela di Docker
 
+## Versi Terbaru (`v2/`): Dashboard Web Sela v2 & Pelatihan 11 Model
+
+Konfigurasi Docker untuk eksperimen 4 aspek inti (1.131 ulasan bersih) dan **Dashboard Web Sela v2** berada di [`v2/compose.yaml`](v2/compose.yaml) dan [`v2/Dockerfile`](v2/Dockerfile):
+
+```sh
+# 1. Jalankan Dashboard Web Sela v2 di http://127.0.0.1:8897/
+docker compose -f v2/compose.yaml up --build sela-v2-web
+
+# 2. Latih ulang model klasik & frozen encoder di CPU
+docker compose -f v2/compose.yaml --profile train-cpu up --build sela-v2-cpu
+
+# 3. Latih ulang fine-tuning Standard IndoBERT & AspectGate di GPU NVIDIA
+docker compose -f v2/compose.yaml --profile gpu up --build sela-v2-gpu
+```
+
+Kontainer `sela-v2-web` membangun modul grafik ECharts/Three.js secara multi-tahap dan memverifikasi SHA-256 aset visual secara otomatis sehingga kelima tab analitik (*Kinerja*, *Ketimpangan data*, *Peta sentimen*, *Analisis kesalahan*, dan *Biaya komputasi*) langsung dapat dibuka di `http://127.0.0.1:8897/`. Lihat rincian lengkap pada [`v2/README.md`](v2/README.md).
+
+---
+
+## Arsip Versi Awal (`compose.yaml` di akar repositori)
+
 Jalankan perintah dari direktori yang berisi `compose.yaml` menggunakan Docker Compose dan kontainer Linux. Setiap anggota tim dapat membangun lingkungan sendiri. Gunakan layanan `sela` untuk mencoba M02 dengan data sintetis atau melatih M01–M05. Pilih `full` untuk memakai seluruh M01–M11 pada CPU.
 
 ## Jika model tim sudah tersedia
